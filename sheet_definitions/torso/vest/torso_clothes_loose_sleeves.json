@@ -1,0 +1,35 @@
+{
+  "name": "Long Loose Sleeves",
+  "tags": [
+    "arms",
+    "sleeves",
+    "long_loose_sleeves"
+  ],
+  "layer_1": {
+    "zPos": 46,
+    "male": "torso/sleeves/loose_sleeves/thin/",
+    "female": "torso/sleeves/loose_sleeves/thin/",
+    "teen": "torso/sleeves/loose_sleeves/thin/"
+  },
+  "animations": [
+    "spellcast",
+    "walk",
+    "hurt",
+    "idle",
+    "emote"
+  ],
+  "credits": [
+    {
+      "file": "torso/sleeves/loose_sleeves",
+      "notes": "",
+      "authors": [
+        "JaidynReiman"
+      ],
+      "licenses": [
+        "CC0"
+      ],
+      "urls": []
+    }
+  ],
+  "type_name": "dress_sleeves"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Gi Vest",
+  "layer_1": {
+    "zPos": 45,
+    "male": "torso/clothes/gi_vest/teen/",
+    "female": "torso/clothes/gi_vest/female/",
+    "teen": "torso/clothes/gi_vest/teen/"
+  },
+  "animations": [
+    "spellcast",
+    "walk",
+    "hurt",
+    "idle",
+    "emote"
+  ],
+  "credits": [
+    {
+      "file": "torso/clothes/gi_vest",
+      "notes": "",
+      "authors": [
+        "JaidynReiman"
+      ],
+      "licenses": [
+        "CC0"
+      ]
+    }
+  ],
+  "recolors": {
+    "material": "cloth",
+    "palettes": [
+      "ulpc",
+      "all.lpcr"
+    ]
+  },
+  "type_name": "vest"
+}

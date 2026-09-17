@@ -1,0 +1,40 @@
+{
+  "name": "Gi Belt Strap",
+  "layer_1": {
+    "zPos": 66,
+    "male": "torso/waist/gi_belt/strap/thin/",
+    "muscular": "torso/waist/gi_belt/strap/thin/",
+    "female": "torso/waist/gi_belt/strap/thin/",
+    "pregnant": "torso/waist/gi_belt/strap/thin/",
+    "teen": "torso/waist/gi_belt/strap/thin/"
+  },
+  "animations": [
+    "spellcast",
+    "walk",
+    "hurt",
+    "idle",
+    "emote"
+  ],
+  "credits": [
+    {
+      "file": "torso/waist/gi_belt/strap",
+      "notes": "",
+      "authors": [
+        "JaidynReiman"
+      ],
+      "licenses": [
+        "CC0"
+      ],
+      "urls": []
+    }
+  ],
+  "recolors": {
+    "material": "cloth",
+    "base": "teal",
+    "palettes": [
+      "ulpc",
+      "all.lpcr"
+    ]
+  },
+  "type_name": "sash_tie"
+}

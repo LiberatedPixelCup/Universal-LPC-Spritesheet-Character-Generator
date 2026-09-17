@@ -1,0 +1,39 @@
+{
+  "name": "Loose Pants",
+  "layer_1": {
+    "zPos": 20,
+    "male": "legs/loose_pants/thin/",
+    "female": "legs/loose_pants/thin/",
+    "teen": "legs/loose_pants/thin/"
+  },
+  "animations": [
+    "spellcast",
+    "walk",
+    "hurt",
+    "idle",
+    "emote"
+  ],
+  "credits": [
+    {
+      "file": "legs/loose_pants",
+      "notes": "",
+      "authors": [
+        "JaidynReiman"
+      ],
+      "licenses": [
+        "CC0"
+      ],
+      "urls": [
+        ""
+      ]
+    }
+  ],
+  "recolors": {
+    "material": "cloth",
+    "palettes": [
+      "ulpc",
+      "all.lpcr"
+    ]
+  },
+  "type_name": "legs"
+}

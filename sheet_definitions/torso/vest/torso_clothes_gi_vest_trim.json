@@ -1,0 +1,37 @@
+{
+  "name": "Gi Vest Trim",
+  "layer_1": {
+    "zPos": 47,
+    "male": "torso/clothes/gi_vest/trim/female/",
+    "female": "torso/clothes/gi_vest/trim/female/",
+    "teen": "torso/clothes/gi_vest/trim/female/"
+  },
+  "animations": [
+    "spellcast",
+    "walk",
+    "hurt",
+    "idle",
+    "emote"
+  ],
+  "credits": [
+    {
+      "file": "torso/clothes/gi_vest/trim",
+      "notes": "",
+      "authors": [
+        "JaidynReiman"
+      ],
+      "licenses": [
+        "CC0"
+      ]
+    }
+  ],
+  "recolors": {
+    "material": "cloth",
+    "base": "teal",
+    "palettes": [
+      "ulpc",
+      "all.lpcr"
+    ]
+  },
+  "type_name": "vest"
+}

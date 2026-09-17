@@ -1,0 +1,38 @@
+{
+  "name": "Gi Belt",
+  "layer_1": {
+    "zPos": 65,
+    "male": "torso/waist/gi_belt/thin/",
+    "female": "torso/waist/gi_belt/thin/",
+    "teen": "torso/waist/gi_belt/thin/"
+  },
+  "animations": [
+    "spellcast",
+    "walk",
+    "hurt",
+    "idle",
+    "emote"
+  ],
+  "credits": [
+    {
+      "file": "torso/waist/gi_belt",
+      "notes": "",
+      "authors": [
+        "JaidynReiman"
+      ],
+      "licenses": [
+        "CC0"
+      ],
+      "urls": []
+    }
+  ],
+  "recolors": {
+    "material": "cloth",
+    "base": "teal",
+    "palettes": [
+      "ulpc",
+      "all.lpcr"
+    ]
+  },
+  "type_name": "sash"
+}
