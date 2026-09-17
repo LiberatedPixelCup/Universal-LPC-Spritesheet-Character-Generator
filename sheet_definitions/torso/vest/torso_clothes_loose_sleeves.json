@@ -31,5 +31,12 @@
       "urls": []
     }
   ],
+  "recolors": {
+    "material": "cloth",
+    "palettes": [
+      "ulpc",
+      "all.lpcr"
+    ]
+  },
   "type_name": "dress_sleeves"
 }
