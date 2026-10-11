@@ -2,7 +2,7 @@
   "name": "Gi Vest Trim",
   "layer_1": {
     "zPos": 47,
-    "male": "torso/clothes/gi_vest/trim/female/",
+    "male": "torso/clothes/gi_vest/trim/male/",
     "female": "torso/clothes/gi_vest/trim/female/",
     "teen": "torso/clothes/gi_vest/trim/female/"
   },

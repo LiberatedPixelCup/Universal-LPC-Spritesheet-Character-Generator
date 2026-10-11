@@ -2,7 +2,7 @@
   "name": "Gi Vest",
   "layer_1": {
     "zPos": 45,
-    "male": "torso/clothes/gi_vest/teen/",
+    "male": "torso/clothes/gi_vest/male/",
     "female": "torso/clothes/gi_vest/female/",
     "teen": "torso/clothes/gi_vest/teen/"
   },
