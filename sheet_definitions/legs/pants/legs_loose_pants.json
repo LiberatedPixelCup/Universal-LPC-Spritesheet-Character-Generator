@@ -2,7 +2,7 @@
   "name": "Loose Pants",
   "layer_1": {
     "zPos": 20,
-    "male": "legs/loose_pants/thin/",
+    "male": "legs/loose_pants/male/",
     "female": "legs/loose_pants/thin/",
     "teen": "legs/loose_pants/thin/"
   },
