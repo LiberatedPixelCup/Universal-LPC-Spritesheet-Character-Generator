@@ -7,16 +7,14 @@
   ],
   "layer_1": {
     "zPos": 46,
-    "male": "torso/sleeves/loose_sleeves/thin/",
+    "male": "torso/sleeves/loose_sleeves/male/",
     "female": "torso/sleeves/loose_sleeves/thin/",
     "teen": "torso/sleeves/loose_sleeves/thin/"
   },
   "animations": [
-    "spellcast",
     "walk",
     "hurt",
-    "idle",
-    "emote"
+    "idle"
   ],
   "credits": [
     {
