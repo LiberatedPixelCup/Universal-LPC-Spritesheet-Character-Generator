@@ -3,14 +3,15 @@
   "layer_1": {
     "zPos": 20,
     "male": "legs/loose_pants/male/",
-    "female": "legs/loose_pants/thin/",
-    "teen": "legs/loose_pants/thin/"
+    "female": "legs/loose_pants/female/",
+    "teen": "legs/loose_pants/teen/"
   },
   "animations": [
     "spellcast",
     "walk",
     "hurt",
     "idle",
+    "sit",
     "emote"
   ],
   "credits": [

@@ -4,13 +4,14 @@
     "zPos": 47,
     "male": "torso/clothes/gi_vest/trim/male/",
     "female": "torso/clothes/gi_vest/trim/female/",
-    "teen": "torso/clothes/gi_vest/trim/female/"
+    "teen": "torso/clothes/gi_vest/trim/teen/"
   },
   "animations": [
     "spellcast",
     "walk",
     "hurt",
     "idle",
+    "sit",
     "emote"
   ],
   "credits": [

@@ -3,9 +3,7 @@
   "layer_1": {
     "zPos": 66,
     "male": "torso/waist/gi_belt/strap/",
-    "muscular": "torso/waist/gi_belt/strap/",
     "female": "torso/waist/gi_belt/strap/",
-    "pregnant": "torso/waist/gi_belt/strap/",
     "teen": "torso/waist/gi_belt/strap/"
   },
   "animations": [
@@ -13,6 +11,7 @@
     "walk",
     "hurt",
     "idle",
+    "sit",
     "emote"
   ],
   "credits": [
@@ -30,7 +29,6 @@
   ],
   "recolors": {
     "material": "cloth",
-    "base": "teal",
     "palettes": [
       "ulpc",
       "all.lpcr"

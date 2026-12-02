@@ -8,8 +8,8 @@
   "layer_1": {
     "zPos": 46,
     "male": "torso/sleeves/loose_sleeves/male/",
-    "female": "torso/sleeves/loose_sleeves/thin/",
-    "teen": "torso/sleeves/loose_sleeves/thin/"
+    "female": "torso/sleeves/loose_sleeves/female/",
+    "teen": "torso/sleeves/loose_sleeves/teen/"
   },
   "animations": [
     "walk",

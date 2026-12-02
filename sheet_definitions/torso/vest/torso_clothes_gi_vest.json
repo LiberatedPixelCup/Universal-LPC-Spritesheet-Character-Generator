@@ -11,6 +11,7 @@
     "walk",
     "hurt",
     "idle",
+    "sit",
     "emote"
   ],
   "credits": [
