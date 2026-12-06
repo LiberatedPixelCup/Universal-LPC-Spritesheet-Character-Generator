@@ -94,6 +94,19 @@ You can look at [the Animation Guide in Eliza's repository](https://github.com/E
 
 Also, each animation has a frame cycle documented which you can see next to the animation preview.
 
+#### Shared 1-handed slash and backslash rows
+
+The `1h_slash` and `1h_backslash` animations use the same `backslash` sheet rows, but they do **not** play the columns in the same order. Frame indices below are zero-based columns within each direction row:
+
+| Animation | Frame cycle |
+|---|---|
+| `1h_slash` | `0, 1, 2, 3, 4, 5, 6` |
+| `1h_backslash` | `0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12` |
+
+Column `6` (the seventh frame when counting from one) belongs to the slash sequence and is intentionally skipped by backslash. It may look like a duplicate or resting pose on some body and equipment layers; some hair, cape, and weapon assets also reuse other frames to make the motion flow naturally.
+
+When using a raw exported sheet in a game engine, follow the cycle for the animation you want rather than playing every column sequentially. For a 1-handed slash, use columns `0` through `6`; for backslash, skip column `6` as shown above. The authoritative cycles and row offsets are in [`sources/state/constants.ts`](sources/state/constants.ts).
+
 ### Run This Project Locally for Development
 
 The UI is built with [Vite](https://vitejs.dev/). Use a dev server rather than opening `index.html` as a `file://` URL, since ES modules and asset paths expect HTTP and modern browsers restrict file URLs.
