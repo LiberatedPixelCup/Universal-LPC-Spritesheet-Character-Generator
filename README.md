@@ -94,6 +94,30 @@ You can look at [the Animation Guide in Eliza's repository](https://github.com/E
 
 Also, each animation has a frame cycle documented which you can see next to the animation preview.
 
+#### Why some frames repeat in the slash and backslash rows
+
+Slash and backslash were separate sheets in the original art. They are
+identical until frame 7, so they were merged into one sheet to save
+space, and the custom animation definitions in
+`sources/custom-animations.ts` select the real frame sequence for each
+animation. A few frames look wrong if you step through the raw sheet:
+
+- Frame 7 belongs to slash; backslash skips it. The base model repeats
+  frame 2 in that slot, and the repeated frame doubles as a resting
+  pose: some hairstyles shift the hair back there so the motion flows
+  more naturally.
+- Frames 4 to 6 and 11 to 13 are tripled on purpose, for flowing hair
+  and capes and for the slash animations.
+
+The generator preview follows that same sequence. The one-handed
+backslash cycle in `sources/state/constants.ts` is frames 1 to 6, then
+8 to 13: only frame 7 is omitted, and the repeated frames 4 to 6 and
+11 to 13 do play, as the intended holds. If you export a sheet and use
+it frame by frame in another tool, keep those repeats and cut only
+frame 7 out of the backslash cycle. You can also build the one-handed
+slash animation from the same sheet by using only the first 7 frames
+and skipping the backslash part.
+
 ### Run This Project Locally for Development
 
 The UI is built with [Vite](https://vitejs.dev/). Use a dev server rather than opening `index.html` as a `file://` URL, since ES modules and asset paths expect HTTP and modern browsers restrict file URLs.
