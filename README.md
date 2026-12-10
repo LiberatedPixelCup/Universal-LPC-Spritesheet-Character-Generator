@@ -109,11 +109,14 @@ animation. A few frames look wrong if you step through the raw sheet:
 - Frames 4 to 6 and 11 to 13 are tripled on purpose, for flowing hair
   and capes and for the slash animations.
 
-Inside the generator these repeats never play, because each custom
-animation names its frames in order. If you export a sheet and use it
-frame by frame in another tool, cut frame 7 out of the backslash
-cycle. You can also build the one-handed slash animation from the same
-sheet by using only the first 7 frames and skipping the backslash part.
+The generator preview follows that same sequence. The one-handed
+backslash cycle in `sources/state/constants.ts` is frames 1 to 6, then
+8 to 13: only frame 7 is omitted, and the repeated frames 4 to 6 and
+11 to 13 do play, as the intended holds. If you export a sheet and use
+it frame by frame in another tool, keep those repeats and cut only
+frame 7 out of the backslash cycle. You can also build the one-handed
+slash animation from the same sheet by using only the first 7 frames
+and skipping the backslash part.
 
 ### Run This Project Locally for Development
 
