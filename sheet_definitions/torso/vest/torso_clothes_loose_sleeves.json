@@ -14,7 +14,8 @@
   "animations": [
     "walk",
     "hurt",
-    "idle"
+    "idle",
+    "run"
   ],
   "credits": [
     {

@@ -12,7 +12,8 @@
     "hurt",
     "idle",
     "sit",
-    "emote"
+    "emote",
+    "run"
   ],
   "credits": [
     {

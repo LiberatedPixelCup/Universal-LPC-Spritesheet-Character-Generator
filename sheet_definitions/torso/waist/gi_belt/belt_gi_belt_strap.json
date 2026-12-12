@@ -2,9 +2,9 @@
   "name": "Gi Belt Strap",
   "layer_1": {
     "zPos": 66,
-    "male": "torso/waist/gi_belt/strap/",
-    "female": "torso/waist/gi_belt/strap/",
-    "teen": "torso/waist/gi_belt/strap/"
+    "male": "torso/waist/gi_belt/strap/male/",
+    "female": "torso/waist/gi_belt/strap/thin/",
+    "teen": "torso/waist/gi_belt/strap/thin/"
   },
   "animations": [
     "spellcast",
@@ -12,7 +12,8 @@
     "hurt",
     "idle",
     "sit",
-    "emote"
+    "emote",
+    "run"
   ],
   "credits": [
     {
