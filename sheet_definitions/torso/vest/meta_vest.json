@@ -1,4 +1,5 @@
 {
     "priority": 50,
-    "animations": ["spellcast", "thrust", "walk", "slash", "shoot", "hurt", "watering"]
+    "required": ["male", "female", "teen"],
+    "animations": ["spellcast", "thrust", "walk", "slash", "shoot", "hurt", "watering", "idle", "sit", "emote", "run"]
 }
