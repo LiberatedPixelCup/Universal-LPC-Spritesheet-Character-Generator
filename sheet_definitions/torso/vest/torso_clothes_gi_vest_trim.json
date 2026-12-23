@@ -36,7 +36,6 @@
   ],
   "recolors": {
     "material": "cloth",
-    "base": "teal",
     "palettes": [
       "ulpc",
       "all.lpcr"
