@@ -15,6 +15,7 @@
     "walk",
     "hurt",
     "idle",
+    "sit",
     "run"
   ],
   "credits": [
