@@ -20,9 +20,13 @@
   "credits": [
     {
       "file": "torso/sleeves/loose_sleeves",
-      "notes": "",
+      "notes": "Asset by JaidynReiman, commissioned by Nate Markham.",
       "authors": [
-        "JaidynReiman"
+        "JaidynReiman",
+        "Nate Markham",
+        "Stephen Challener (Redshrike)",
+        "Johannes Sjölund (wulax)",
+        "ElizaWy"
       ],
       "licenses": [
         "CC0"

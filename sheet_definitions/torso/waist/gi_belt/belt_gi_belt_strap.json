@@ -18,9 +18,13 @@
   "credits": [
     {
       "file": "torso/waist/gi_belt/strap",
-      "notes": "",
+      "notes": "Asset by JaidynReiman, commissioned by Nate Markham.",
       "authors": [
-        "JaidynReiman"
+        "JaidynReiman",
+        "Nate Markham",
+        "Stephen Challener (Redshrike)",
+        "Johannes Sjölund (wulax)",
+        "ElizaWy"
       ],
       "licenses": [
         "CC0"

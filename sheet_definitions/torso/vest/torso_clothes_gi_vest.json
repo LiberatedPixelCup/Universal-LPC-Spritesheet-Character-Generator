@@ -18,9 +18,13 @@
   "credits": [
     {
       "file": "torso/clothes/gi_vest",
-      "notes": "",
+      "notes": "Asset by JaidynReiman, commissioned by Nate Markham.",
       "authors": [
-        "JaidynReiman"
+        "JaidynReiman",
+        "Nate Markham",
+        "Stephen Challener (Redshrike)",
+        "Johannes Sjölund (wulax)",
+        "ElizaWy"
       ],
       "licenses": [
         "CC0"
