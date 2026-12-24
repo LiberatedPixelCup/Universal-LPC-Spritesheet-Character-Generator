@@ -31,6 +31,8 @@ beards_winter,layer_1,110,beards/beard/winter/male/ beards/beard/winter/female/ 
 belt_belly,layer_1,70,torso/waist/belt_belly/male/ torso/waist/belt_belly/female/
 belt_double,layer_1,70,torso/waist/belt_double/male/ torso/waist/belt_double/female/
 belt_formal,layer_1,80,torso/waist/belt_formal/
+belt_gi_belt,layer_1,65,torso/waist/gi_belt/male/ torso/waist/gi_belt/thin/
+belt_gi_belt_strap,layer_1,66,torso/waist/gi_belt/strap/male/ torso/waist/gi_belt/strap/thin/
 belt_leather,layer_1,70,torso/waist/belt_leather/male/ torso/waist/belt_leather/female/
 belt_leather2,layer_1,70,torso/waist/belt_leather2/male/ torso/waist/belt_leather2/female/
 belt_loose,layer_1,70,torso/waist/belt_loose/male/ torso/waist/belt_loose/female/
@@ -461,6 +463,7 @@ legs_formal_striped,layer_1,20,legs/formal_striped/male/ legs/formal_striped/thi
 legs_hose,layer_1,20,legs/hose/male/ legs/hose/thin/
 legs_leggings,layer_1,20,legs/leggings/male/ legs/leggings/thin/
 legs_leggings2,layer_1,20,legs/leggings2/male/ legs/leggings2/thin/
+legs_loose_pants,layer_1,20,legs/loose_pants/male/ legs/loose_pants/thin/
 legs_pantaloons,layer_1,20,legs/pantaloons/male/ legs/pantaloons/thin/ legs/pantaloons/muscular/ legs/pantaloons/thin/
 legs_pants,layer_1,20,legs/pants/male/ legs/pants/thin/ legs/pants/male/ legs/pants/thin/
 legs_pants2,layer_1,20,legs/pants2/male/ legs/pants2/thin/
@@ -680,6 +683,8 @@ torso_clothes_blouse,layer_1,35,torso/clothes/blouse/female/
 torso_clothes_blouse_longsleeve,layer_1,35,torso/clothes/blouse_longsleeve/female/
 torso_clothes_child_shirt,layer_1,35,torso/clothes/shirt/child/
 torso_clothes_corset,layer_1,45,torso/clothes/corset/female/
+torso_clothes_gi_vest,layer_1,45,torso/clothes/gi_vest/male/ torso/clothes/gi_vest/female/
+torso_clothes_gi_vest_trim,layer_1,47,torso/clothes/gi_vest/trim/male/ torso/clothes/gi_vest/trim/female/
 torso_clothes_longsleeve,layer_1,35,torso/clothes/longsleeve/longsleeve/male/ torso/clothes/longsleeve/longsleeve/female/ torso/clothes/longsleeve/longsleeve/pregnant/
 torso_clothes_longsleeve2,layer_1,35,torso/clothes/longsleeve/longsleeve2/male/ torso/clothes/longsleeve/longsleeve2/female/
 torso_clothes_longsleeve2_buttoned,layer_1,35,torso/clothes/longsleeve/longsleeve2_buttoned/male/ torso/clothes/longsleeve/longsleeve2_buttoned/female/
@@ -694,6 +699,7 @@ torso_clothes_longsleeve_scoop,layer_1,35,torso/clothes/longsleeve/scoop/male/ t
 torso_clothes_longsleeves,layer_1,35,torso/clothes/longsleeve/longsleeves/male/ torso/clothes/longsleeve/longsleeves/female/
 torso_clothes_longsleeves2,layer_1,36,torso/clothes/longsleeve/longsleeves2/male/ torso/clothes/longsleeve/longsleeves2/female/
 torso_clothes_longsleeves_cuffed,layer_1,36,torso/clothes/longsleeve/longsleeves_cuffed/male/ torso/clothes/longsleeve/longsleeves_cuffed/female/
+torso_clothes_loose_sleeves,layer_1,46,torso/sleeves/loose_sleeves/male/ torso/sleeves/loose_sleeves/female/
 torso_clothes_robe,layer_1,35,torso/clothes/robe/female/
 torso_clothes_shortsleeve,layer_1,35,torso/clothes/shortsleeve/shortsleeve/male/ torso/clothes/shortsleeve/shortsleeve/female/ torso/clothes/shortsleeve/shortsleeve/pregnant/
 torso_clothes_shortsleeve_cardigan,layer_1,35,torso/clothes/shortsleeve/shortsleeve_cardigan/male/ torso/clothes/shortsleeve/shortsleeve_cardigan/female/

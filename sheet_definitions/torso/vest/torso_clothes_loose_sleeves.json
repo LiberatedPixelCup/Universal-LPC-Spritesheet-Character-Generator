@@ -1,0 +1,48 @@
+{
+  "name": "Long Loose Sleeves",
+  "tags": [
+    "arms",
+    "sleeves",
+    "long_loose_sleeves"
+  ],
+  "layer_1": {
+    "zPos": 46,
+    "male": "torso/sleeves/loose_sleeves/male/",
+    "female": "torso/sleeves/loose_sleeves/female/",
+    "teen": "torso/sleeves/loose_sleeves/teen/"
+  },
+  "animations": [
+    "walk",
+    "hurt",
+    "idle",
+    "sit",
+    "run"
+  ],
+  "credits": [
+    {
+      "file": "torso/sleeves/loose_sleeves",
+      "notes": "Asset by JaidynReiman, commissioned by Nate Markham.",
+      "authors": [
+        "JaidynReiman",
+        "Nate Markham",
+        "Stephen Challener (Redshrike)",
+        "Johannes Sjölund (wulax)",
+        "ElizaWy"
+      ],
+      "licenses": [
+        "CC0"
+      ],
+      "urls": [
+        "https://opengameart.org/content/commission-lpc-gi-vest"
+      ]
+    }
+  ],
+  "recolors": {
+    "material": "cloth",
+    "palettes": [
+      "ulpc",
+      "all.lpcr"
+    ]
+  },
+  "type_name": "sleeves"
+}
