@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="64" viewBox="0 0 384 64" shape-rendering="crispEdges">
+  <g xmlns="http://www.w3.org/2000/svg" data-pixelized-image="">
+    <path xmlns="http://www.w3.org/2000/svg" d="M275 34h8v1h-8zM272 35h3v1h-3zM283 35h3v1h-3zM271 36h1v1h-1zM275 36h8v1h-8zM286 36h1v1h-1zM339 36h8v1h-8zM270 37h1v1h-1zM272 37h3v1h-3zM283 37h3v1h-3zM287 37h1v1h-1zM336 37h3v1h-3zM347 37h3v1h-3zM269 38h1v1h-1zM271 38h1v1h-1zM286 38h1v1h-1zM288 38h1v1h-1zM335 38h1v1h-1zM339 38h8v1h-8zM350 38h1v1h-1zM334 39h1v1h-1zM336 39h3v1h-3zM347 39h3v1h-3zM351 39h1v1h-1zM333 40h1v1h-1zM335 40h1v1h-1zM350 40h1v1h-1zM352 40h1v1h-1zM275 61h8v1h-8zM272 62h3v1h-3zM283 62h3v1h-3zM268 39h1v25h-1zM271 63h1v1h-1zM286 63h1v1h-1zM289 39h1v25h-1zM332 41h1v23h-1zM339 63h8v1h-8zM353 41h1v23h-1z" fill="#1D131E"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M275 35h8v1h-8v-1zM272 36h3v1h-3v-1zM283 36h3v1h-3v-1zM271 37h1v1h-1v-1zM286 37h1v1h-1v-1zM339 37h8v1h-8v-1zM270 38h1v22h3v-1h10v1h3v-22h1v24h-1v-1h-4v-1h-8v1h-4v1h-1v-21h-1v-2h1v-1zM336 38h3v1h-3v-1zM347 38h3v1h-3v-1zM335 39h1v1h-1v-1zM350 39h1v1h-1v-1zM334 40h1v22h3v-1h10v1h3v-22h1v24h-1v-1h-4v-1h-8v1h-4v1h-1v-21h-1v-2h1v-1z" fill="#4D4A5D"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M269 41h1v6h-1zM333 43h1v6h-1zM288 39h1v16h-1zM352 41h1v16h-1zM282 60h1v1h-1zM271 61h1v1h-1zM270 62h1v1h-1zM287 62h1v1h-1zM346 62h1v1h-1zM335 63h1v1h-1z" fill="#867E7F"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M269 47h1v10h-1zM333 49h1v10h-1zM275 60h1v1h-1zM279 60h3v1h-3zM273 61h2v1h-2zM283 61h1v1h-1zM285 61h1v1h-1zM288 55h1v7h-1zM271 62h1v1h-1zM286 62h1v1h-1zM339 62h1v1h-1zM343 62h3v1h-3zM337 63h2v1h-2zM347 63h1v1h-1zM349 63h1v1h-1zM352 57h1v7h-1z" fill="#C4B59F"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M276 60h3v1h-3zM272 61h1v1h-1zM284 61h1v1h-1zM269 57h1v6h-1zM288 62h1v1h-1zM340 62h3v1h-3zM269 63h2v1h-2zM287 63h2v1h-2zM333 59h1v5h-1zM336 63h1v1h-1zM348 63h1v1h-1z" fill="#FFFFFF"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M286 61h1v1h-1zM350 63h1v1h-1z" fill="#5E5252"/>
+  </g>
+</svg>

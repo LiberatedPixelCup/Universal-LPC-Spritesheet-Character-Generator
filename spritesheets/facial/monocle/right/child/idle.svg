@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="256" viewBox="0 0 128 256" shape-rendering="crispEdges">
+  <g xmlns="http://www.w3.org/2000/svg" data-pixelized-image="">
+    <path xmlns="http://www.w3.org/2000/svg" d="M90 159h1v1h-1zM93 159h1v1h-1zM26 160h1v1h-1zM29 160h1v1h-1zM89 160h1v2h-1zM94 160h1v2h-1zM25 161h1v2h-1zM30 161h1v2h-1zM97 223h1v1h-1zM99 223h1v1h-1zM33 224h1v1h-1zM35 224h1v1h-1zM96 224h1v2h-1zM100 224h1v2h-1zM32 225h1v2h-1zM36 225h1v2h-1z" fill="#744B30"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M91 159h2v1h-2zM27 160h2v1h-2zM98 223h1v1h-1zM34 224h1v1h-1z" fill="#C39753"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M90 160h1v1h-1v-1zM93 160h1v2h-1v1h-1v1h-2v-1h1v-1h1v-1h1v-1zM26 161h1v1h-1v-1zM29 161h1v2h-1v1h-1v1h-2v-1h1v-1h1v-1h1v-1zM93 163h1v1h-1v-1zM29 164h1v1h-1v-1zM97 224h1v1h-1v-1zM33 225h1v1h-1v-1zM99 225h1v2h-1v1h-2v-1h1v-1h1v-1zM35 226h1v2h-1v1h-2v-1h1v-1h1v-1z" fill="#DBDBDB" fill-opacity="0.4980392157"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M91 160h2v1h-1v1h-1v1h-1v-2h1v-1zM27 161h2v1h-1v1h-1v1h-1v-2h1v-1zM93 162h1v1h-1v-1zM29 163h1v1h-1v-1zM92 163h1v1h-1v-1zM28 164h1v1h-1v-1zM98 224h2v1h-1v1h-1v1h-1v-2h1v-1zM34 225h2v1h-1v1h-1v1h-1v-2h1v-1zM99 227h1v1h-1v-1zM35 228h1v1h-1v-1z" fill="#FFFFFF"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M88 161h1v1h-1zM24 162h1v1h-1zM95 225h1v1h-1zM31 226h1v1h-1z" fill="#FFFF3A"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M88 162h1v1h-1zM24 163h1v1h-1zM88 166h1v2h-1zM24 167h1v2h-1zM95 226h1v1h-1zM31 227h1v1h-1zM95 231h1v2h-1zM31 232h1v2h-1z" fill="#FFE900"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M89 162h1v2h-1zM94 162h1v2h-1zM25 163h1v2h-1zM30 163h1v2h-1zM90 164h1v1h-1zM93 164h1v1h-1zM26 165h1v1h-1zM29 165h1v1h-1zM96 226h1v2h-1zM100 226h1v2h-1zM32 227h1v2h-1zM36 227h1v2h-1zM97 228h1v1h-1zM99 228h1v1h-1zM33 229h1v1h-1zM35 229h1v1h-1z" fill="#2B1C1D"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M91 164h2v1h-2zM27 165h2v1h-2zM98 228h1v1h-1zM34 229h1v1h-1z" fill="#130D14"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M88 163h1v3h-1zM24 164h1v3h-1zM88 168h1v4h-1zM24 169h1v4h-1zM95 227h1v4h-1zM31 228h1v4h-1zM95 233h1v5h-1zM31 234h1v5h-1z" fill="#DFBD00"/>
+  </g>
+</svg>

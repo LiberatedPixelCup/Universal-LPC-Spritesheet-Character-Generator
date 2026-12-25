@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="256" viewBox="0 0 128 256" shape-rendering="crispEdges">
+  <g xmlns="http://www.w3.org/2000/svg" data-pixelized-image="">
+    <path xmlns="http://www.w3.org/2000/svg" d="M86 100h1v1h-1v-1zM89 100h2v2h-1v-1h-1v-1zM22 101h1v1h-1v-1zM25 101h2v2h-1v-1h-1v-1zM85 102h1v2h-1v-2zM21 103h1v2h-1v-2zM101 228h2v1h-1v1h-1v-2zM105 228h1v1h-1v-1zM37 229h2v1h-1v1h-1v-2zM41 229h1v1h-1v-1zM106 230h1v2h-1v-2zM42 231h1v2h-1v-2z" fill="#4D4A5D"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M87 100h2v1h-2zM23 101h2v1h-2zM86 101h1v1h-1zM89 101h1v1h-1zM22 102h1v1h-1zM25 102h1v1h-1zM85 104h1v2h-1zM90 102h1v4h-1zM21 105h1v2h-1zM26 103h1v4h-1zM103 228h2v1h-2zM39 229h2v1h-2zM102 229h1v1h-1zM105 229h1v1h-1zM38 230h1v1h-1zM41 230h1v1h-1zM101 230h1v4h-1zM106 232h1v2h-1zM37 231h1v4h-1zM42 233h1v2h-1z" fill="#C4B59F"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M87 101h2v1h1v4h-4v-4h1v-1zM23 102h2v1h1v4h-4v-4h1v-1zM103 229h2v1h1v4h-4v-4h1v-1zM39 230h2v1h1v4h-4v-4h1v-1z" fill="#FFFFFF"/>
+  </g>
+</svg>

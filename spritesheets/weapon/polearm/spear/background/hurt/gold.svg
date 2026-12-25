@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="64" viewBox="0 0 384 64" shape-rendering="crispEdges">
+  <g xmlns="http://www.w3.org/2000/svg" data-pixelized-image="">
+    <path xmlns="http://www.w3.org/2000/svg" d="M59 39h3v1h-3zM56 40h3v1h-3zM53 41h3v1h-3zM59 41h1v1h-1zM50 42h3v1h-3zM56 42h1v1h-1zM47 43h3v1h-3zM53 43h1v1h-1zM46 44h1v1h-1zM50 44h1v1h-1zM120 44h3v1h-3zM47 45h1v1h-1zM117 45h3v1h-3zM114 46h3v1h-3zM120 46h1v1h-1zM111 47h3v1h-3zM117 47h1v1h-1zM108 48h3v1h-3zM114 48h1v1h-1zM107 49h1v1h-1zM111 49h1v1h-1zM108 50h1v1h-1zM148 59h8v1h-8zM207 60h42v1h-42zM271 61h42v1h-42zM327 62h42v1h-42z" fill="#62351C"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M59 40h3v1h-3zM56 41h3v1h-3zM53 42h3v1h-3zM50 43h3v1h-3zM47 44h3v1h-3zM46 45h1v1h-1zM120 45h3v1h-3zM117 46h3v1h-3zM114 47h3v1h-3zM111 48h3v1h-3zM108 49h3v1h-3zM107 50h1v1h-1zM148 58h8v1h-8zM207 59h42v1h-42zM271 60h42v1h-42zM327 61h42v1h-42z" fill="#FFFF61"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M62 39h1v2h-1zM60 41h2v1h-2zM57 42h3v1h-3zM54 43h3v1h-3zM51 44h3v1h-3zM48 45h3v1h-3zM123 44h1v2h-1zM46 46h2v1h-2zM121 46h2v1h-2zM118 47h3v1h-3zM115 48h3v1h-3zM112 49h3v1h-3zM109 50h3v1h-3zM107 51h2v1h-2zM148 57h8v1h-8zM200 57h3v1h-3zM197 58h3v1h-3zM202 58h48v1h-48zM264 58h3v1h-3zM196 59h1v1h-1zM206 59h1v1h-1zM261 59h3v1h-3zM266 59h48v1h-48zM373 59h3v1h-3zM197 60h3v1h-3zM203 60h4v1h-4zM249 59h1v2h-1zM260 60h1v1h-1zM270 60h1v1h-1zM326 60h48v1h-48zM376 60h3v1h-3zM200 61h3v1h-3zM261 61h3v1h-3zM267 61h4v1h-4zM313 60h1v2h-1zM369 61h1v1h-1zM379 61h1v1h-1zM264 62h3v1h-3zM326 61h1v2h-1zM369 62h4v1h-4zM376 62h3v1h-3zM373 63h3v1h-3z" fill="#2E2533"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M200 58h2v1h-2zM264 59h2v1h-2zM374 60h2v1h-2z" fill="#4D4A5D"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M197 59h2v1h-2zM200 60h2v1h-2zM261 60h2v1h-2zM264 61h2v1h-2zM377 61h2v1h-2zM374 62h2v1h-2z" fill="#C4B59F"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M199 59h3v1h-3zM263 60h3v1h-3zM374 61h3v1h-3z" fill="#B19998"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M202 59h4v1h-4zM266 60h4v1h-4zM370 61h4v1h-4z" fill="#867E7F"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M202 60h1v1h-1zM266 61h1v1h-1zM373 62h1v1h-1z" fill="#E5E6C7"/>
+  </g>
+</svg>

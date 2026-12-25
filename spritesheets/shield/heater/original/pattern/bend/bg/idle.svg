@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="256" viewBox="0 0 128 256" shape-rendering="crispEdges">
+  <g xmlns="http://www.w3.org/2000/svg" data-pixelized-image="">
+    <path xmlns="http://www.w3.org/2000/svg" d="M85 105h1v4h-1v-4zM21 106h1v4h-1v-4zM88 111h1v2h-1v-2zM24 112h1v2h-1v-2zM101 228h2v1h-1v2h-1v-3zM37 229h2v1h-1v2h-1v-3zM105 239h1v3h-2v-1h1v-2zM41 240h1v3h-2v-1h1v-2z" fill="#C4B59F"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M86 107h1v2h1v4h-1v-2h-1v-4zM22 108h1v2h1v4h-1v-2h-1v-4zM103 231h1v3h1v5h-1v-1h-1v-4h-1v-2h1v-1zM39 232h1v3h1v5h-1v-1h-1v-4h-1v-2h1v-1z" fill="#FFFFFF"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M88 113h1v1h-1zM24 114h1v1h-1z" fill="#4D4A5D"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M102 229h1v3h-1zM38 230h1v3h-1zM104 239h1v2h-1zM40 240h1v2h-1z" fill="#E5E6C7"/>
+  </g>
+</svg>

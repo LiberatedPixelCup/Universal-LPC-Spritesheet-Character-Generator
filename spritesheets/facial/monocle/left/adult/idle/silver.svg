@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="256" viewBox="0 0 128 256" shape-rendering="crispEdges">
+  <g xmlns="http://www.w3.org/2000/svg" data-pixelized-image="">
+    <path xmlns="http://www.w3.org/2000/svg" d="M92 90h1v1h-1zM94 90h1v1h-1zM28 91h1v1h-1zM30 91h1v1h-1zM91 91h1v2h-1zM95 91h1v2h-1zM27 92h1v2h-1zM31 92h1v2h-1zM98 154h1v1h-1zM101 154h1v1h-1zM34 155h1v1h-1zM37 155h1v1h-1zM97 155h1v2h-1zM102 155h1v2h-1zM33 156h1v2h-1zM38 156h1v2h-1z" fill="#744B30"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M93 90h1v1h-1zM29 91h1v1h-1zM99 154h2v1h-2zM35 155h2v1h-2z" fill="#C39753"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M92 91h2v1h1v2h-1v-1h-1v-1h-1v-1zM28 92h2v1h1v2h-1v-1h-1v-1h-1v-1zM96 92h1v1h-1v-1zM32 93h1v1h-1v-1zM92 94h1v1h-1v-1zM28 95h1v1h-1v-1zM99 155h2v1h1v2h-1v-1h-1v-1h-1v-1zM35 156h2v1h1v2h-1v-1h-1v-1h-1v-1zM103 156h1v1h-1v-1zM39 157h1v1h-1v-1zM98 157h1v1h-1v-1zM34 158h1v1h-1v-1zM99 158h1v1h-1v-1zM35 159h1v1h-1v-1z" fill="#FFFFFF"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M94 91h1v1h-1v-1zM30 92h1v1h-1v-1zM92 92h1v1h1v1h1v1h-2v-1h-1v-2zM28 93h1v1h1v1h1v1h-2v-1h-1v-2zM98 155h1v1h1v1h1v1h1v1h-2v-1h-1v-1h-1v-2zM101 155h1v1h-1v-1zM34 156h1v1h1v1h1v1h1v1h-2v-1h-1v-1h-1v-2zM37 156h1v1h-1v-1zM98 158h1v1h-1v-1zM34 159h1v1h-1v-1z" fill="#DBDBDB" fill-opacity="0.4980392157"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M96 93h1v1h-1zM32 94h1v1h-1zM96 98h1v2h-1zM32 99h1v2h-1zM103 157h1v1h-1zM39 158h1v1h-1zM103 161h1v2h-1zM39 162h1v2h-1z" fill="#D6E1D3"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M91 93h1v2h-1zM95 93h1v2h-1zM27 94h1v2h-1zM31 94h1v2h-1zM92 95h1v1h-1zM94 95h1v1h-1zM28 96h1v1h-1zM30 96h1v1h-1zM97 157h1v2h-1zM102 157h1v2h-1zM33 158h1v2h-1zM38 158h1v2h-1zM98 159h1v1h-1zM101 159h1v1h-1zM34 160h1v1h-1zM37 160h1v1h-1z" fill="#2B1C1D"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M93 95h1v1h-1zM29 96h1v1h-1zM99 159h2v1h-2zM35 160h2v1h-2z" fill="#130D14"/>
+    <path xmlns="http://www.w3.org/2000/svg" d="M96 94h1v4h-1zM32 95h1v4h-1zM96 100h1v5h-1zM32 101h1v5h-1zM103 158h1v3h-1zM39 159h1v3h-1zM103 163h1v4h-1zM39 164h1v4h-1z" fill="#818B8B"/>
+  </g>
+</svg>
