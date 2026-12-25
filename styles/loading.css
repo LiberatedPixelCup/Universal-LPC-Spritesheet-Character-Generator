@@ -2,10 +2,33 @@
   display: block;
   width: 24px;
   height: 24px;
-  border: 3px solid rgba(255, 255, 255, 0.3);
+  border: 3px solid color-mix(in srgb, currentColor 25%, transparent);
   border-radius: 50%;
-  border-top-color: #000;
+  border-top-color: currentColor;
   animation: spin 1s ease-in-out infinite;
+}
+
+#app-loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: var(--bulma-scheme-main, #181818);
+  color: var(--bulma-link, #8da2ff);
+}
+
+#app-loading-screen .app-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app-loading-screen .app-loading-spinner {
+    animation: none;
+  }
 }
 
 @keyframes spin {
@@ -102,6 +125,15 @@
 
 .category-tree-loading-overlay .loading {
   margin: 0 auto;
+}
+
+html[data-theme="dark"] .category-tree-loading-overlay,
+html[data-theme="dark"] .preview-canvas-busy {
+  background: rgba(15, 15, 15, 0.72);
+}
+
+html[data-theme="dark"] .preview-canvas-loading-overlay {
+  background: rgba(15, 15, 15, 0.88);
 }
 
 /* Preview shell: overlays use inset:0 so they match canvas size (no extra band after load). */

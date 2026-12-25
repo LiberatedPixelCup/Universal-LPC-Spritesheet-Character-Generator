@@ -6,7 +6,6 @@
  * (Same header as bulma-overrides.css — v1 → v0.9.4 visual parity)
  */
 
-:root,
 [data-theme="light"] {
   --bulma-scheme-h: 0deg;
   --bulma-scheme-s: 0%;
@@ -21,12 +20,12 @@
   --bulma-radius-large: 6px;
   --bulma-family-primary:
     BlinkMacSystemFont, -apple-system, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", "Helvetica", "Arial",
-    sans-serif;
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", "Helvetica",
+    "Arial", sans-serif;
   --bulma-family-secondary:
     BlinkMacSystemFont, -apple-system, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", "Helvetica", "Arial",
-    sans-serif;
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", "Helvetica",
+    "Arial", sans-serif;
   --bulma-primary-h: 171deg;
   --bulma-primary-s: 100%;
   --bulma-primary-l: 41%;
@@ -232,11 +231,14 @@
  * (1,2,0), which left border-color on Bulma's hsl() while our focus box-shadow still applied.
  */
 #mithril-filters input.input:-webkit-autofill:not(:focus):not(:focus-visible),
-#mithril-filters input.input:-webkit-autofill:hover:not(:focus):not(:focus-visible),
-#mithril-filters input.input:-webkit-autofill:active:not(:focus):not(:focus-visible) {
+#mithril-filters
+  input.input:-webkit-autofill:hover:not(:focus):not(:focus-visible),
+#mithril-filters
+  input.input:-webkit-autofill:active:not(:focus):not(:focus-visible) {
   border-color: rgb(219, 219, 219) !important;
   -webkit-text-fill-color: rgb(54, 54, 54) !important;
-  box-shadow: rgba(10, 10, 10, 0.05) 0px 1px 2px 0px inset,
+  box-shadow:
+    rgba(10, 10, 10, 0.05) 0px 1px 2px 0px inset,
     0 0 0 1000px rgb(255, 255, 255) inset !important;
 }
 
@@ -548,4 +550,98 @@
 #mithril-preview .textarea {
   font-size: 1rem;
   font-family: var(--bulma-family-primary);
+}
+
+html[data-theme="dark"] .has-text-grey-darker {
+  color: var(--bulma-text-strong) !important;
+}
+
+html[data-theme="dark"] .has-text-grey-dark,
+html[data-theme="dark"] .has-text-grey {
+  color: var(--bulma-text) !important;
+}
+
+html[data-theme="dark"] .has-text-grey-light,
+html[data-theme="dark"] .has-text-grey-lighter {
+  color: var(--bulma-text-weak) !important;
+}
+
+html[data-theme="dark"]
+  #mithril-filters
+  > div
+  > .box:nth-child(4)
+  .collapsible-content
+  .help
+  code {
+  background-color: var(--bulma-background);
+  color: var(--bulma-text);
+}
+
+html[data-theme="dark"] .button.is-static.is-light {
+  background-color: var(--bulma-background);
+  border-color: var(--bulma-border);
+  color: var(--bulma-text);
+}
+
+html[data-theme="dark"] .box {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 18%),
+    0 5px 16px rgb(0 0 0 / 24%);
+}
+
+html[data-theme="dark"] .button {
+  border-radius: 6px;
+}
+
+html[data-theme="dark"] #theme-toggle {
+  border-radius: 50%;
+}
+
+html[data-theme="dark"] #mithril-filters .box.has-background-light,
+html[data-theme="dark"] #credits-section .content.has-background-light {
+  background-color: var(--bulma-background);
+  color: var(--bulma-text);
+}
+
+html[data-theme="dark"] #mithril-filters .input,
+html[data-theme="dark"] #mithril-preview .input,
+html[data-theme="dark"] #mithril-filters .select select,
+html[data-theme="dark"] #mithril-preview .select select,
+html[data-theme="dark"] #mithril-filters .textarea,
+html[data-theme="dark"] #mithril-preview .textarea {
+  background-color: var(--bulma-background);
+  border-color: var(--bulma-border) !important;
+  color: var(--bulma-text);
+}
+
+html[data-theme="dark"] #mithril-filters input.input::placeholder,
+html[data-theme="dark"] #mithril-preview input.input::placeholder,
+html[data-theme="dark"] #mithril-filters textarea::placeholder,
+html[data-theme="dark"] #mithril-preview textarea::placeholder {
+  color: var(--bulma-text);
+  opacity: 0.72;
+}
+
+html[data-theme="dark"] #mithril-filters input.input:-webkit-autofill,
+html[data-theme="dark"] #mithril-filters input.input:-webkit-autofill:hover,
+html[data-theme="dark"] #mithril-filters input.input:-webkit-autofill:focus,
+html[data-theme="dark"] #mithril-filters input.input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--bulma-text) !important;
+  box-shadow: 0 0 0 1000px var(--bulma-background) inset !important;
+}
+
+html[data-theme="dark"] #mithril-filters .tags button.delete,
+html[data-theme="dark"] #mithril-preview .tags button.delete {
+  background-color: rgb(255 255 255 / 18%) !important;
+  border-color: rgb(255 255 255 / 72%) !important;
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .tree-node[style*="color"] {
+  color: #fff !important;
+}
+
+html[data-theme="dark"] hr,
+html[data-theme="dark"] .palette-modal header {
+  border-color: #fff;
 }

@@ -21,12 +21,31 @@
 @forward "bulma/sass/helpers/gap";
 
 @use "bulma/sass/themes/light";
+@use "bulma/sass/themes/dark";
 @use "bulma/sass/themes/setup";
 
-:root,
 [data-theme="light"] {
   @include light.light-theme;
   @include setup.setup-theme;
+}
+
+[data-theme="dark"] {
+  @include dark.dark-theme;
+  @include setup.setup-theme;
+  --bulma-scheme-h: 0deg;
+  --bulma-scheme-s: 0%;
+  --bulma-text-h: 0deg;
+  --bulma-text-s: 0%;
+  --bulma-light-h: 0deg;
+  --bulma-light-s: 0%;
+  --bulma-shadow-h: 0deg;
+  --bulma-shadow-s: 0%;
+  --bulma-text-weak-l: 100%;
+  --bulma-text-l: 100%;
+  --bulma-text-strong-l: 100%;
+  --bulma-text-title-l: 100%;
+  --bulma-border-weak-l: 78%;
+  --bulma-border-l: 100%;
 }
 
 /*
@@ -35,7 +54,6 @@
  * reflow when deferred paint `:root` wins. Same selector, later, same stack as
  * styles/bulma-variables-root.css / bulma-overrides-paint.css.
  */
-:root,
 [data-theme="light"] {
   --bulma-family-primary:
     BlinkMacSystemFont, -apple-system, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",

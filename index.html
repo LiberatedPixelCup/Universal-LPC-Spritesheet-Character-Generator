@@ -1,12 +1,25 @@
 <!DOCTYPE html>
-<html lang="en-us" data-theme="light">
+<html lang="en-us" data-theme="dark">
 <head>
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Universal LPC Sprite Sheet Character Generator</title>
+	<script>
+		try {
+			const savedTheme = localStorage.getItem("lpc-theme");
+			if (savedTheme === "light" || savedTheme === "dark") {
+				document.documentElement.dataset.theme = savedTheme;
+			}
+		} catch (error) {
+			console.error("Could not read the saved theme preference:", error);
+		}
+	</script>
 </head>
 <body>
+	<div id="app-loading-screen" role="status" aria-label="Loading application">
+		<span class="loading app-loading-spinner" aria-hidden="true"></span>
+	</div>
 	<section id="header-left" class="sticky">
 		<div class="is-flex is-align-items-center is-flex-wrap-wrap" style="gap: 1rem;">
 			<h1 class="title is-4 mb-0">
@@ -25,6 +38,7 @@
 				<span class="mx-2">|</span>
 				<a href="https://argos-ci.com?utm_source=LiberatedPixelCup&utm_campaign=oss">Visual testing by Argos</a>
 			</span>
+			<button id="theme-toggle" class="button is-small" type="button" aria-label="Switch to light mode" title="Switch to light mode">☀</button>
 		</div>
 	</section>
 

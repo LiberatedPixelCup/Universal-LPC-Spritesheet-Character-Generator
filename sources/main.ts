@@ -138,6 +138,30 @@ let hashHydrationInitDone = false;
 
 // Wait for DOM to be ready, then mount UI; catalog may already be loading or ready.
 document.addEventListener("DOMContentLoaded", () => {
+  const themeToggle = document.getElementById("theme-toggle")!;
+  const setThemeToggleLabel = (theme: "dark" | "light") => {
+    const nextThemeLabel =
+      theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+    themeToggle.setAttribute("aria-label", nextThemeLabel);
+    themeToggle.title = nextThemeLabel;
+  };
+  setThemeToggleLabel(
+    document.documentElement.dataset.theme === "light" ? "light" : "dark",
+  );
+
+  themeToggle.addEventListener("click", () => {
+    const theme =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    setThemeToggleLabel(theme);
+    try {
+      localStorage.setItem("lpc-theme", theme);
+    } catch (error) {
+      console.error("Could not save the theme preference:", error);
+    }
+  });
+
   // Mount roots are static markup in index.html; assert non-null.
   // main.ts is the composition root; App and sibling previews receive the same catalog.
   m.mount(document.getElementById("mithril-filters")!, {
@@ -185,6 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     m.redraw();
+    document.getElementById("app-loading-screen")?.remove();
   })();
 });
 

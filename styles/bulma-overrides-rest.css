@@ -8,8 +8,17 @@
  * margin-bottom -8px on both. (Do not combine with margin-top:-8px on the CategoryTree box — that
  * stacked and caused Argos-wide vertical drift.)
  */
-#mithril-filters > div > .box:nth-child(2) .collapsible-content > .mb-4:nth-child(3) .tags:not(.has-addons),
-#mithril-filters .box.has-background-light > div:nth-child(3) > div.mb-3 .buttons {
+#mithril-filters
+  > div
+  > .box:nth-child(2)
+  .collapsible-content
+  > .mb-4:nth-child(3)
+  .tags:not(.has-addons),
+#mithril-filters
+  .box.has-background-light
+  > div:nth-child(3)
+  > div.mb-3
+  .buttons {
   gap: revert;
   row-gap: revert;
   column-gap: revert;
@@ -39,8 +48,19 @@
   color: rgb(0, 0, 0) !important;
   display: block !important;
   font-family:
-    "system-ui", -apple-system, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans",
-    "Droid Sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+    "system-ui",
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Fira Sans",
+    "Droid Sans",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif !important;
   font-size: 0 !important;
   font-weight: 400 !important;
   line-height: normal !important;
@@ -108,4 +128,21 @@
 #mithril-filters .variant-item.has-background-white-ter,
 .palette-modal .variant-item.has-background-white-ter {
   background-color: rgb(245, 245, 245) !important;
+}
+
+html[data-theme="dark"]
+  #mithril-filters
+  .variant-item.has-background-link-light,
+html[data-theme="dark"] .palette-modal .variant-item.has-background-link-light {
+  background-color: hsl(var(--bulma-link-h) var(--bulma-link-s) 18%) !important;
+}
+
+html[data-theme="dark"] #mithril-filters .variant-item.has-background-white-ter,
+html[data-theme="dark"] .palette-modal .variant-item.has-background-white-ter {
+  background-color: var(--bulma-background) !important;
+}
+
+html[data-theme="dark"] #mithril-filters .variant-item.has-text-link,
+html[data-theme="dark"] .palette-modal .variant-item.has-text-link {
+  color: #fff !important;
 }

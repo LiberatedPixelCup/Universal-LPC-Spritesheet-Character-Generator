@@ -135,13 +135,26 @@
     min-height: 0.5rem;
 }
 
+html[data-theme="dark"] .palette-modal {
+    background: var(--bulma-scheme-main);
+    border-color: #fff;
+    color: var(--bulma-text);
+}
+html[data-theme="dark"] .palette-modal header {
+    background: var(--bulma-background);
+    border-bottom-color: #fff;
+}
+html[data-theme="dark"] .palette-modal header button {
+    color: var(--bulma-text);
+}
+
 .palette-modal-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(0,0,0,0.05);
+    background: rgba(0, 0, 0, 0.05);
     z-index: 999;
 }
 

@@ -1,4 +1,4 @@
-import { test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { argosScreenshot } from "@argos-ci/playwright";
 import {
   gotoHomepageReady,
@@ -71,6 +71,63 @@ async function homepageAndSkintonePalette(page, viewport, shotName) {
   await openLicenseAnimationAdvancedAndSearchArm(page);
   await argosDesktop(page, `${shotName}-filters-search-arm`);
 }
+
+test("starts in dark mode and toggles to light mode", async ({ page }) => {
+  await gotoHomepageReady(page, BASE_URL);
+  const root = page.locator("html");
+  const body = page.locator("body");
+
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("#app-loading-screen")).toHaveCount(0);
+  const headerText = await page
+    .locator("#header-left h1")
+    .evaluate((element) => getComputedStyle(element).color);
+  const headerDividers = await page
+    .locator("#header-left .subtitle .mx-2")
+    .evaluateAll((elements) =>
+      elements.map((element) => getComputedStyle(element).color),
+    );
+  const panelShadow = await page
+    .locator("#mithril-filters .box")
+    .first()
+    .evaluate((element) => getComputedStyle(element).boxShadow);
+  expect(headerText).toBe("rgb(255, 255, 255)");
+  expect(headerDividers).toEqual(["rgb(255, 255, 255)", "rgb(255, 255, 255)"]);
+  expect(panelShadow).toContain("255, 255, 255");
+  const darkBackground = await body.evaluate(
+    (element) => getComputedStyle(element).backgroundColor,
+  );
+
+  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await expect(
+    page.getByRole("button", { name: "Switch to dark mode" }),
+  ).toBeVisible();
+  const lightBackground = await body.evaluate(
+    (element) => getComputedStyle(element).backgroundColor,
+  );
+  expect(lightBackground).not.toBe(darkBackground);
+  expect(await page.evaluate(() => localStorage.getItem("lpc-theme"))).toBe(
+    "light",
+  );
+
+  await page.reload();
+  await gotoHomepageReady(page, BASE_URL);
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await expect(
+    page.getByRole("button", { name: "Switch to dark mode" }),
+  ).toBeVisible();
+  const lightText = await page
+    .locator("#header-left h1")
+    .evaluate((element) => getComputedStyle(element).color);
+  expect(lightText).not.toBe("rgb(255, 255, 255)");
+
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  expect(await page.evaluate(() => localStorage.getItem("lpc-theme"))).toBe(
+    "dark",
+  );
+});
 
 test.describe("Homepage — full page", () => {
   test("mobile viewport", async ({ page }) => {
