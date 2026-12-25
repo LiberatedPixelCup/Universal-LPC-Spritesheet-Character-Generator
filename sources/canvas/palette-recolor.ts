@@ -680,7 +680,7 @@ export async function recolorWithPalette(
  * may fire again with new selectedColors before the previous async render
  * finishes; without the bailout, the older call's draw can land *after* the
  * newer one and leave the canvas stuck on stale colors). See
- * `components/tree/ItemWithRecolors.ts` and `PaletteSelectModal.ts`.
+ * `components/tree/ItemWithRecolors.ts`.
  *
  * `canvas.isConnected` is always also checked (callers don't need to handle
  * "canvas was removed from DOM" themselves).

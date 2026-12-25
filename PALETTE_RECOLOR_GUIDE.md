@@ -516,6 +516,19 @@ ls spritesheets/hair/afro/adult/orange.png
 - Update source variant to use exact palette colors
 - Adjust palette tolerance if needed (requires code changes)
 
+## Choose Any Color
+
+When expanded, every item that already exposes a palette recolor has an inline
+native color picker beside its preview. Choosing a color changes the hue and
+saturation of the material's base palette while preserving each shade's
+lightness, so shadows and highlights remain visible. The preset-variant grid
+and modal are not part of the color-change flow.
+
+Custom colors are stored as `custom-rrggbb` in the URL hash, so they persist
+when the shareable link is reopened and are used by both the preview and ZIP
+export. Items that only expose discrete variants do not get a picker unless
+their sheet definition also provides a recolor palette.
+
 ## Additional Resources
 
 - **Performance Profiling**: See [PERFORMANCE_PROFILING.md](PERFORMANCE_PROFILING.md)

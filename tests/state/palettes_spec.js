@@ -8,6 +8,7 @@ import {
 } from "../../sources/state/state.ts";
 let state;
 import {
+  getTargetPalette,
   getMultiRecolors,
   getPaletteOptions,
 } from "../../sources/state/palettes.ts";
@@ -318,6 +319,32 @@ describe("state/palettes.ts", () => {
     );
 
     expect(recolors).to.equal(null);
+  });
+
+  it("generates an arbitrary color palette while preserving the base shade ramp", () => {
+    const palette = getTargetPalette(catalog, "body", "custom-00ff00").unwrapOr(
+      [],
+    );
+
+    expect(palette).to.have.lengthOf(4);
+    expect(new Set(palette).size).to.equal(4);
+    expect(palette.every((color) => /^#[\da-f]{6}$/i.test(color))).to.equal(
+      true,
+    );
+    expect(palette[0]).not.to.equal("#271920");
+  });
+
+  it("accepts custom body colors when propagating matchBodyColor", () => {
+    state.selections = {
+      body: {
+        itemId: "body",
+        recolor: "custom-00ff00",
+      },
+    };
+
+    expect(
+      getMultiRecolors(catalog, "head_ears_elven", state.selections),
+    ).to.deep.equal({ ears: "custom-00ff00" });
   });
 
   it("uses matchBodyColor in getPaletteOptions for head assets", () => {

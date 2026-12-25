@@ -137,9 +137,9 @@ html[data-theme="dark"] .palette-modal .variant-item.has-background-link-light {
   background-color: hsl(var(--bulma-link-h) var(--bulma-link-s) 18%) !important;
 }
 
-html[data-theme="dark"] #mithril-filters .variant-item.has-background-white-ter,
-html[data-theme="dark"] .palette-modal .variant-item.has-background-white-ter {
-  background-color: var(--bulma-background) !important;
+html[data-theme="dark"] #mithril-filters .has-background-white-ter,
+html[data-theme="dark"] .palette-modal .has-background-white-ter {
+  background-color: #30343b !important;
 }
 
 html[data-theme="dark"] #mithril-filters .variant-item.has-text-link,

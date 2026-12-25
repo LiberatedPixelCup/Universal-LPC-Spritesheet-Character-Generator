@@ -5,15 +5,12 @@ import type {
   ItemWithRecolorsModel,
   RecolorPaletteOptionModel,
 } from "../../models/item-with-recolors.ts";
-import { PaletteSelectModal } from "./PaletteSelectModal.ts";
 import { COMPACT_FRAME_SIZE, FRAME_SIZE } from "../../state/constants.ts";
 
 type ItemWithRecolorsState = {
-  showPaletteModal: number | null;
   isLoading?: boolean;
   imagesLoaded: number;
   lastPreviewKey: string;
-  _palettePreviewLastTotal?: number;
 };
 
 function previewKey(
@@ -23,15 +20,27 @@ function previewKey(
   return JSON.stringify([compactDisplay, selectedColors]);
 }
 
-function openPaletteModal(
-  option: RecolorPaletteOptionModel,
-  rootViewNode: { state: ItemWithRecolorsState },
-  modalIdx: number,
-): void {
-  option.prepareSelection();
-  rootViewNode.state._palettePreviewLastTotal = undefined;
-  rootViewNode.state.showPaletteModal = modalIdx;
-  m.redraw();
+function renderPaletteOptions(
+  options: readonly RecolorPaletteOptionModel[],
+  disabled: boolean,
+) {
+  if (options.length === 0) return null;
+  return m(
+    "div.ml-3.is-align-items-center.palette-recolor-list",
+    options.map((option) =>
+      m("div.is-flex.palette-recolor-item", [
+        m("label", option.label ?? "Color"),
+        m("input.input[type=color].palette-color-picker", {
+          value: option.color,
+          disabled,
+          "aria-label": `${option.label ?? "Palette"} color`,
+          onclick: (event: MouseEvent) => event.stopPropagation(),
+          onchange: (event: Event) =>
+            option.selectColor((event.currentTarget as HTMLInputElement).value),
+        }),
+      ]),
+    ),
+  );
 }
 
 export const ItemWithRecolors: m.Component<
@@ -53,23 +62,6 @@ export const ItemWithRecolors: m.Component<
     const displayName = model.name;
     const rootViewNode = vnode;
     const isExpanded = model.isExpanded;
-
-    // Check Selection Status
-    let paletteModal = null;
-    if (
-      paletteReady &&
-      typeof rootViewNode.state.showPaletteModal === "number"
-    ) {
-      const idx = rootViewNode.state.showPaletteModal;
-      paletteModal = m(PaletteSelectModal, {
-        createModel: paletteOptions[idx].createModalModel,
-        onClose: () => {
-          rootViewNode.state.showPaletteModal = null;
-          rootViewNode.state._palettePreviewLastTotal = undefined;
-          m.redraw();
-        },
-      });
-    }
 
     return m(
       "div",
@@ -94,7 +86,6 @@ export const ItemWithRecolors: m.Component<
             !isCompatible ? m("span.ml-1", "⚠️") : null,
           ],
         ),
-        paletteModal,
         isExpanded && !paletteReady
           ? m("div.ml-4.mt-2", [
               m(
@@ -167,40 +158,10 @@ export const ItemWithRecolors: m.Component<
                       }),
                     ],
                   ),
-                  // Small color icons for each recolor category
-                  paletteOptions.length
-                    ? m(
-                        "div.ml-3.is-align-items-center.palette-recolor-list",
-                        paletteOptions.map((opt, idx) => {
-                          const gradient = (opt.colors ?? []).slice().reverse();
-                          return m(
-                            "div.is-flex.palette-recolor-item",
-                            {
-                              onclick: (e: MouseEvent) => {
-                                e.stopPropagation();
-                                rootViewNode.state._palettePreviewLastTotal =
-                                  undefined;
-                                rootViewNode.state.showPaletteModal = idx;
-                                m.redraw();
-                              },
-                            },
-                            [
-                              m("label", opt.label),
-                              m(
-                                "div.palette-swatch",
-                                gradient.map((color) =>
-                                  m("span", {
-                                    style: {
-                                      backgroundColor: color,
-                                    },
-                                  }),
-                                ),
-                              ),
-                            ],
-                          );
-                        }),
-                      )
-                    : null,
+                  renderPaletteOptions(
+                    paletteOptions,
+                    !isCompatible || !paletteReady,
+                  ),
                 ],
               ),
               m("p.is-size-7.has-text-grey.mt-2", "Loading palette data…"),
@@ -229,8 +190,7 @@ export const ItemWithRecolors: m.Component<
                     },
                     onclick: (e: MouseEvent) => {
                       e.stopPropagation();
-                      if (!paletteReady) return;
-                      openPaletteModal(paletteOptions[0], rootViewNode, 0);
+                      paletteOptions[0]?.prepareSelection();
                     },
                   },
                   [
@@ -283,40 +243,10 @@ export const ItemWithRecolors: m.Component<
                         }),
                       ],
                     ),
-                    // Small color icons for each recolor category
-                    paletteOptions.length
-                      ? m(
-                          "div.ml-3.is-align-items-center.palette-recolor-list",
-                          paletteOptions.map((opt, idx) => {
-                            const gradient = (opt.colors ?? [])
-                              .slice()
-                              .reverse();
-                            return m(
-                              "div.is-flex.palette-recolor-item",
-                              {
-                                onclick: (e: MouseEvent) => {
-                                  e.stopPropagation();
-                                  if (!paletteReady) return;
-                                  openPaletteModal(opt, rootViewNode, idx);
-                                },
-                              },
-                              [
-                                m("label", opt.label),
-                                m(
-                                  "div.palette-swatch",
-                                  gradient.map((color) =>
-                                    m("span", {
-                                      style: {
-                                        backgroundColor: color,
-                                      },
-                                    }),
-                                  ),
-                                ),
-                              ],
-                            );
-                          }),
-                        )
-                      : null,
+                    renderPaletteOptions(
+                      paletteOptions,
+                      !isCompatible || !paletteReady,
+                    ),
                   ],
                 ),
               ])

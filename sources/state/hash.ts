@@ -366,12 +366,21 @@ export function loadSelectionsFromHash(
 
     for (let recolorIndex = 0; recolorIndex < recolors.length; recolorIndex++) {
       const recolor = recolors[recolorIndex];
-      if (!recolor?.type_name || !Array.isArray(recolor.variants)) continue;
+      if (!recolor?.type_name) continue;
 
-      for (const recolorVariant of recolor.variants) {
+      for (const recolorVariant of recolor.variants ?? []) {
         const lookupKey = `${recolor.type_name}${subItemKeySeparator}${recolorVariant}`;
         if (!subItemLookup.has(lookupKey)) {
           subItemLookup.set(lookupKey, {
+            itemId: selection.itemId,
+            subId: recolorIndex,
+          });
+        }
+      }
+      if (recolor.material) {
+        const customColorKey = `${recolor.type_name}${subItemKeySeparator}*custom*`;
+        if (!subItemLookup.has(customColorKey)) {
+          subItemLookup.set(customColorKey, {
             itemId: selection.itemId,
             subId: recolorIndex,
           });
@@ -387,7 +396,11 @@ export function loadSelectionsFromHash(
     for (let i = 1; i <= parts.length; i++) {
       const variants = parts.slice(i).join("_");
       const recolorToMatch = variants.split("|")[1] ?? variants.split("|")[0];
-      const lookupKey = `${subType}${subItemKeySeparator}${recolorToMatch}`;
+      const lookupKey = `${subType}${subItemKeySeparator}${
+        /^custom-[\da-f]{6}$/i.test(recolorToMatch)
+          ? "*custom*"
+          : recolorToMatch
+      }`;
       const subItem = subItemLookup.get(lookupKey);
 
       if (subItem) {

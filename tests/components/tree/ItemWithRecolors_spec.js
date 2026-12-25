@@ -41,6 +41,7 @@ const clothPaletteMetadata = {
       label: "Cloth",
       palettes: {
         ulpc: {
+          base: ["#1d131e", "#400B1F", "#651117", "#82171C"],
           red: ["#1d131e", "#400B1F", "#651117", "#82171C"],
           bluegray: ["#11150b", "#0B2B28", "#2E403A", "#315B49"],
         },
@@ -51,6 +52,7 @@ const clothPaletteMetadata = {
       base: "light",
       palettes: {
         ulpc: {
+          base: ["#271920", "#99423c", "#cc8665", "#E4A47C"],
           light: ["#271920", "#99423c", "#cc8665", "#E4A47C"],
           bronze: ["#1A1213", "#442725", "#644133", "#7F4C31"],
         },
@@ -61,6 +63,7 @@ const clothPaletteMetadata = {
       base: "base",
       palettes: {
         ulpc: {
+          base: ["#1A1213", "#61482C", "#836332", "#AF8A35"],
           brass: ["#1A1213", "#61482C", "#836332", "#AF8A35"],
           steel: ["#1D131E", "#4D4A5D", "#726B7E", "#867E7F"],
         },
@@ -71,6 +74,7 @@ const clothPaletteMetadata = {
       base: "white",
       palettes: {
         lpcr: {
+          white: ["#1a1213", "#3e111a", "#591515", "#7b2008"],
           red: ["#1a1213", "#3e111a", "#591515", "#7b2008"],
         },
       },
@@ -241,15 +245,16 @@ describe("ItemWithRecolors", function () {
   }
 
   function clickSwatchAndReconcile(itemId, meta, overrides = {}) {
-    const swatch = host.querySelector(".palette-recolor-item");
-    assert.notEqual(swatch, null);
-    swatch.click();
+    const picker = host.querySelector(".palette-color-picker");
+    assert.notEqual(picker, null);
+    picker.value = "#123456";
+    picker.dispatchEvent(new Event("change", { bubbles: true }));
     renderItem(itemId, meta, overrides);
   }
 
-  function assertModalOpen() {
-    assert.notEqual(host.querySelector(".palette-modal"), null);
-    assert.notEqual(host.querySelector(".palette-modal-overlay"), null);
+  function assertPalettePickerVisible() {
+    assert.notEqual(host.querySelector(".palette-color-picker"), null);
+    assert.strictEqual(host.querySelector(".palette-modal"), null);
   }
 
   it("renders the item row with a collapsed tree label", function () {
@@ -285,7 +290,7 @@ describe("ItemWithRecolors", function () {
     assert.include(host.querySelector(".tree-label").textContent, "⚠️");
   });
 
-  it("shows palette swatches and preview row when expanded", function () {
+  it("shows custom color pickers and preview row when expanded", function () {
     const meta = seedRecolorShirt();
     state.expandedNodes.iwr_shirt = true;
 
@@ -387,23 +392,19 @@ describe("ItemWithRecolors", function () {
     assert.strictEqual(state.expandedNodes.iwr_body, undefined);
   });
 
-  it("opens the palette modal when a swatch row is clicked", function () {
+  it("applies a custom color directly from the inline picker", function () {
     const meta = seedRecolorShirt();
     assert.isTrue(catalog.isPaletteReady());
     state.expandedNodes.iwr_shirt = true;
     mountItem(meta);
 
-    const swatch = host.querySelector(".palette-recolor-item");
-    assert.notEqual(swatch, null);
-    swatch.click();
+    const picker = host.querySelector(".palette-color-picker");
+    assert.notEqual(picker, null);
+    picker.value = "#123456";
+    picker.dispatchEvent(new Event("change", { bubbles: true }));
     m.redraw.sync();
 
-    assert.notEqual(host.querySelector(".palette-modal"), null);
-    assert.notEqual(host.querySelector(".palette-modal-overlay"), null);
-
-    host.querySelector(".palette-modal-overlay").click();
-    m.redraw.sync();
-    assert.strictEqual(host.querySelector(".palette-modal"), null);
+    assert.strictEqual(state.selections.clothes.recolor, "custom-123456");
   });
 
   it("uses compact canvas sizing when compactDisplay is enabled", function () {
@@ -482,10 +483,10 @@ describe("ItemWithRecolors", function () {
 
       assert.strictEqual(state.selections.clothes.itemId, "iwr_shirt_b");
       assert.strictEqual(state.selections.clothes.recolor, "red");
-      assertModalOpen();
+      assertPalettePickerVisible();
     });
 
-    it("selects a different same-type asset with the remembered color when a swatch is clicked", function () {
+    it("applies an arbitrary color to a different same-type asset from its picker", function () {
       const { b } = seedTwoShirts();
       selectShirtARed();
 
@@ -493,11 +494,11 @@ describe("ItemWithRecolors", function () {
       clickSwatchAndReconcile("iwr_shirt_b", b);
 
       assert.strictEqual(state.selections.clothes.itemId, "iwr_shirt_b");
-      assert.strictEqual(state.selections.clothes.recolor, "red");
-      assertModalOpen();
+      assert.strictEqual(state.selections.clothes.recolor, "custom-123456");
+      assertPalettePickerVisible();
     });
 
-    it("opens the popover without changing selection when the already-selected asset is clicked", function () {
+    it("keeps the selected asset and color when its preview is clicked", function () {
       const { a } = seedTwoShirts();
       selectShirtARed();
 
@@ -505,16 +506,16 @@ describe("ItemWithRecolors", function () {
 
       assert.strictEqual(state.selections.clothes.itemId, "iwr_shirt");
       assert.strictEqual(state.selections.clothes.recolor, "red");
-      assertModalOpen();
+      assertPalettePickerVisible();
     });
 
-    it("opens the popover without inventing a color on first pick of a type", function () {
+    it("does not select a color just by opening an asset preview", function () {
       const { a } = seedTwoShirts();
 
       clickPreviewAndReconcile("iwr_shirt", a);
 
       assert.strictEqual(state.selections.clothes, undefined);
-      assertModalOpen();
+      assertPalettePickerVisible();
     });
 
     it("does not select an incompatible asset", function () {
@@ -553,7 +554,7 @@ describe("ItemWithRecolors", function () {
 
       assert.strictEqual(state.selections.shoulders.itemId, "iwr_legion");
       assert.strictEqual(state.selections.shoulders.recolor, "all.lpcr.red");
-      assertModalOpen();
+      assertPalettePickerVisible();
     });
 
     it("moves remembered multi-slot colors onto the new asset", function () {
@@ -583,7 +584,7 @@ describe("ItemWithRecolors", function () {
       assert.strictEqual(state.selections.hair.recolor, "red");
       assert.strictEqual(state.selections.hair_tie.itemId, "iwr_hair_b");
       assert.strictEqual(state.selections.hair_tie.recolor, "bluegray");
-      assertModalOpen();
+      assertPalettePickerVisible();
     });
 
     it("selects the new asset with the first variant when the remembered color does not map", function () {
@@ -602,7 +603,7 @@ describe("ItemWithRecolors", function () {
 
       assert.strictEqual(state.selections.clothes.itemId, "iwr_shirt_b");
       assert.strictEqual(state.selections.clothes.recolor, "teal");
-      assertModalOpen();
+      assertPalettePickerVisible();
     });
   });
 });

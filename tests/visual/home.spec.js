@@ -4,8 +4,7 @@ import {
   gotoHomepageReady,
   scrollVisualCaptureToTop,
   waitForCatalogAllReady,
-  openHumanMaleSkintonePalette,
-  closeSkintonePaletteModal,
+  openHumanMaleSkintoneColorPicker,
   openLicenseAnimationAdvancedAndSearchArm,
 } from "./home-helpers.ts";
 
@@ -58,16 +57,15 @@ async function argosDesktop(page, name) {
 }
 
 /**
- * Homepage capture → Human Male skintone modal → (close modal) expanded filters +
+ * Homepage capture → Human Male skintone color picker → expanded filters +
  * Advanced Tools + search "arm". Order keeps skintone reachable before search narrows the tree.
  */
 async function homepageAndSkintonePalette(page, viewport, shotName) {
   await page.setViewportSize(viewport);
   await gotoHomepageReady(page, BASE_URL);
   await argosDesktop(page, shotName);
-  await openHumanMaleSkintonePalette(page);
+  await openHumanMaleSkintoneColorPicker(page);
   await argosDesktop(page, `${shotName}-human-male-skintone`);
-  await closeSkintonePaletteModal(page);
   await openLicenseAnimationAdvancedAndSearchArm(page);
   await argosDesktop(page, `${shotName}-filters-search-arm`);
 }

@@ -255,7 +255,8 @@ export function applyMatchBodyColor(
 
     if (
       recolorToMatch &&
-      meta.recolors?.[0]?.variants?.includes(recolorToMatch)
+      (meta.recolors?.[0]?.variants?.includes(recolorToMatch) ||
+        /^custom-[\da-f]{6}$/i.test(recolorToMatch))
     ) {
       selection.recolor = recolorToMatch;
       selection.name = `${meta.name} (${recolorToMatch})`;

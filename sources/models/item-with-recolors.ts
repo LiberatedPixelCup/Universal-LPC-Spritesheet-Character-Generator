@@ -1,11 +1,12 @@
 import type { CatalogReader, ItemMerged } from "../state/catalog.ts";
 import { drawRecolorPreview } from "../canvas/palette-recolor.ts";
-import { getPaletteOptions, type PaletteOption } from "../state/palettes.ts";
-import { getSelectionGroup, selectItem, type State } from "../state/state.ts";
 import {
-  paletteSelectModalModelFactory,
-  type PaletteSelectModalModel,
-} from "./palette-select-modal.ts";
+  customColorKey,
+  getBasePalette,
+  getPaletteOptions,
+  type PaletteOption,
+} from "../state/palettes.ts";
+import { getSelectionGroup, selectItem, type State } from "../state/state.ts";
 
 export type ItemWithRecolorsModel = {
   readonly name: string;
@@ -28,9 +29,9 @@ export type ItemWithRecolorsModel = {
 
 export type RecolorPaletteOptionModel = {
   readonly label?: string;
-  readonly colors?: string[] | null;
+  readonly color: string;
   prepareSelection(): void;
-  readonly createModalModel: () => PaletteSelectModalModel;
+  selectColor(color: string): void;
 };
 
 function applyRememberedColors(
@@ -95,10 +96,8 @@ export const itemWithRecolorsModelFactory = {
         option.type_name ? index : null,
       );
     };
-    const optionModels = paletteOptions.map((option, index) => ({
-      label: option.label,
-      colors: option.colors,
-      prepareSelection: () => {
+    const optionModels = paletteOptions.map((option, index) => {
+      const prepareSelection = () =>
         applyRememberedColors(
           state,
           itemId,
@@ -108,18 +107,27 @@ export const itemWithRecolorsModelFactory = {
           isSelected,
           isCompatible,
         );
-      },
-      createModalModel: () =>
-        paletteSelectModalModelFactory.create(
-          catalog,
-          state,
-          itemId,
-          option,
-          selectedColors,
-          state.compactDisplay,
-          (recolor) => selectColor(index, recolor),
-        ),
-    }));
+      const baseColors =
+        option.colors ??
+        getBasePalette(catalog, option.material).unwrapOr(["", "", []])[2];
+      const customColorMatch = /^custom-([\da-f]{6})$/i.exec(
+        option.selectionColor ?? "",
+      );
+      return {
+        label: option.label,
+        color:
+          (customColorMatch ? `#${customColorMatch[1]}` : undefined) ??
+          baseColors[Math.floor((baseColors.length - 1) / 2)] ??
+          "#808080",
+        prepareSelection,
+        selectColor: (color: string) => {
+          const recolor = customColorKey(color);
+          if (!recolor) return;
+          prepareSelection();
+          selectColor(index, recolor);
+        },
+      };
+    });
 
     return {
       name: meta.name,

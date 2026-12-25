@@ -65,9 +65,28 @@ function renderReadyPaletteSelectModal(
           m("h4", model.title),
           m("button", { onclick: vnode.attrs.onClose }, "x"),
         ]),
-        m(
-          "section",
-          model.versions.map((version) =>
+        m("section", [
+          m("div.palette-custom-picker", { key: "custom-color-picker" }, [
+            m("label.label", { for: "palette-custom-color" }, "Custom color"),
+            m("div.is-flex.is-align-items-center.is-gap-2", [
+              m("input#palette-custom-color.input[type=color]", {
+                "aria-label": "Choose a custom color",
+                value: model.customColor,
+                onchange: (event: Event) =>
+                  model.selectCustomColor(
+                    (event.currentTarget as HTMLInputElement).value,
+                  ),
+              }),
+              m(
+                "div.palette-swatch",
+                model.customPalette.map((color) =>
+                  m("span", { style: { backgroundColor: color } }),
+                ),
+              ),
+            ]),
+            m("p.help", "Choose any color; shading is preserved."),
+          ]),
+          ...model.versions.map((version) =>
             m(
               version.isSource
                 ? "div.palette-modal-source-block"
@@ -174,7 +193,7 @@ function renderReadyPaletteSelectModal(
               ],
             ),
           ),
-        ),
+        ]),
         m("footer", " "),
       ],
     ),

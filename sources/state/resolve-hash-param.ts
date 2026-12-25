@@ -283,6 +283,10 @@ function hashVariantsEqual(a: string, b: string): boolean {
   return normalizeVariantForHashMatch(a) === normalizeVariantForHashMatch(b);
 }
 
+function isCustomColorValue(value: string): boolean {
+  return /^custom-[\da-f]{6}$/i.test(value);
+}
+
 export function resolveHashParamFromHashMatch({
   typeName,
   nameAndVariant,
@@ -327,7 +331,14 @@ export function resolveHashParamFromHashMatch({
             }
           }
         }
-        if ((meta.recolors?.[0]?.variants?.length ?? 0) > 0) {
+        const customColor = isCustomColorValue(
+          recolorToMatch || variantToMatch,
+        );
+        if (customColor && meta.recolors?.[0]) {
+          foundItemId = itemId;
+          matchedVariant = "";
+          matchedRecolor = (recolorToMatch || variantToMatch).toLowerCase();
+        } else if ((meta.recolors?.[0]?.variants?.length ?? 0) > 0) {
           for (const variant of meta.recolors[0]?.variants ?? []) {
             if (
               (recolorToMatch !== "" &&

@@ -28,6 +28,78 @@ export type RecolorFixError =
   | { kind: "no-palette-for-type"; typeName: string | null }
   | { kind: "no-matching-variant"; recolor: string };
 
+export const CUSTOM_COLOR_PREFIX = "custom-";
+
+export function isCustomColorKey(value: string): boolean {
+  return /^custom-[\da-f]{6}$/i.test(value);
+}
+
+export function customColorKey(value: string): string | null {
+  return /^#[\da-f]{6}$/i.test(value)
+    ? `${CUSTOM_COLOR_PREFIX}${value.slice(1).toLowerCase()}`
+    : null;
+}
+
+function hexToHsl(hex: string): [number, number, number] | null {
+  if (!/^#[\da-f]{6}$/i.test(hex)) return null;
+  const red = parseInt(hex.slice(1, 3), 16) / 255;
+  const green = parseInt(hex.slice(3, 5), 16) / 255;
+  const blue = parseInt(hex.slice(5, 7), 16) / 255;
+  const max = Math.max(red, green, blue);
+  const min = Math.min(red, green, blue);
+  const lightness = (max + min) / 2;
+  const delta = max - min;
+  if (delta === 0) return [0, 0, lightness];
+
+  const saturation = delta / (1 - Math.abs(2 * lightness - 1));
+  let hue =
+    max === red
+      ? ((green - blue) / delta) % 6
+      : max === green
+        ? (blue - red) / delta + 2
+        : (red - green) / delta + 4;
+  hue = (((hue * 60) % 360) + 360) % 360;
+  return [hue, saturation, lightness];
+}
+
+function hslToHex(hue: number, saturation: number, lightness: number): string {
+  const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+  const section = hue / 60;
+  const secondary = chroma * (1 - Math.abs((section % 2) - 1));
+  const [red, green, blue] =
+    section < 1
+      ? [chroma, secondary, 0]
+      : section < 2
+        ? [secondary, chroma, 0]
+        : section < 3
+          ? [0, chroma, secondary]
+          : section < 4
+            ? [0, secondary, chroma]
+            : section < 5
+              ? [secondary, 0, chroma]
+              : [chroma, 0, secondary];
+  const offset = lightness - chroma / 2;
+  return `#${[red, green, blue]
+    .map((channel) =>
+      Math.round((channel + offset) * 255)
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("")}`;
+}
+
+export function createCustomPalette(
+  baseColors: string[],
+  customColor: string,
+): string[] {
+  const target = hexToHsl(customColor);
+  if (!target) return [];
+  return baseColors.map((baseColor) => {
+    const source = hexToHsl(baseColor);
+    return source ? hslToHex(target[0], target[1], source[2]) : baseColor;
+  });
+}
+
 /**
  * Ensure the recolor exists in the asset's palette. If not, parse the recolor
  * key (`material.version.color`) and try to match the trailing color against
@@ -46,6 +118,10 @@ export function fixMissingRecolor(
 
   const palette = meta.recolors.find((r) => r.type_name === typeName);
   if (!palette) return err({ kind: "no-palette-for-type", typeName });
+
+  if (isCustomColorKey(recolor)) {
+    return ok(recolor.toLowerCase());
+  }
 
   // Recolor exists on this asset?
   if (palette.variants?.includes(recolor)) {
@@ -206,6 +282,24 @@ export function getTargetPalette(
   if (!materialMeta) {
     console.error(`Palettes for ${material} not found`);
     return err({ kind: "material-not-found", material });
+  }
+
+  const customMatch = /^custom-([\da-f]{6})$/i.exec(targetColor);
+  if (customMatch) {
+    const baseColors =
+      materialMeta.palettes[materialMeta.default]?.[materialMeta.base];
+    if (baseColors) {
+      return ok(createCustomPalette(baseColors, `#${customMatch[1]}`));
+    }
+    console.error(
+      `Base palette colors for ${material}.${materialMeta.default}.${materialMeta.base} not found`,
+    );
+    return err({
+      kind: "colors-not-found",
+      material,
+      version: materialMeta.default,
+      recolor: materialMeta.base,
+    });
   }
 
   const [newMat, version, recolor] = parseRecolorKey(

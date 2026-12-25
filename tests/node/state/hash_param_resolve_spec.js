@@ -62,6 +62,30 @@ test("parity: recolor-only rows (recolors[0].variants)", () => {
   ]);
 });
 
+test("resolves custom color keys for recolorable items", () => {
+  const itemsByTypeName = buildItemsByTypeNameLite({
+    1: {
+      type_name: "body",
+      name: "Body Color",
+      recolors: [
+        { material: "body", palettes: ["ulpc"], variants: ["light", "bronze"] },
+      ],
+    },
+  });
+  assert.deepEqual(
+    resolveHashParamFromHashMatch({
+      typeName: "body",
+      nameAndVariant: "Body_Color_custom-12abef",
+      itemsByTypeName,
+    }),
+    {
+      foundItemId: "1",
+      matchedVariant: "",
+      matchedRecolor: "custom-12abef",
+    },
+  );
+});
+
 test("parity: pipe segment splits variant vs explicit recolor", () => {
   const itemMetadata = {
     1: {

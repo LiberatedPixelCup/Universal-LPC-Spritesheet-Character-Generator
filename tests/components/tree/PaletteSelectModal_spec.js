@@ -299,6 +299,33 @@ describe("PaletteSelectModal", function () {
     assert.strictEqual(selected, "red");
   });
 
+  it("applies a color selected with the custom color picker", function () {
+    seedCatalog(catalogWriter, psmShirtItem(), {
+      categoryTree: { items: [], children: {} },
+      paletteMetadata: modalPaletteMetadata,
+    });
+
+    let selected = null;
+    m.render(
+      host,
+      m(
+        PaletteSelectModal,
+        modalAttrs({
+          onSelect: (key) => {
+            selected = key;
+          },
+        }),
+      ),
+    );
+
+    const colorPicker = host.querySelector("#palette-custom-color");
+    assert.notEqual(colorPicker, null);
+    colorPicker.value = "#123456";
+    colorPicker.dispatchEvent(new Event("change", { bubbles: true }));
+
+    assert.strictEqual(selected, "custom-123456");
+  });
+
   it("uses compact canvas dimensions when compactDisplay is enabled", function () {
     seedCatalog(catalogWriter, psmShirtItem(), {
       categoryTree: { items: [], children: {} },

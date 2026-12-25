@@ -7,8 +7,10 @@ import { drawRecolorPreview } from "../canvas/palette-recolor.ts";
 import { COMPACT_FRAME_SIZE, FRAME_SIZE } from "../state/constants.ts";
 import {
   compilePaletteKey,
+  customColorKey,
   CUSTOM_KEY,
   CUSTOM_VERSION,
+  getTargetPalette,
   type PaletteOption,
 } from "../state/palettes.ts";
 import { getSelectionGroup, type State } from "../state/state.ts";
@@ -39,6 +41,9 @@ export type PaletteSelectModalModel =
       readonly size: number;
       readonly compactDisplay: boolean;
       readonly previewCount: number;
+      readonly customColor: string;
+      readonly customPalette: readonly string[];
+      selectCustomColor(color: string): void;
       readonly versions: readonly PaletteVersionModel[];
     };
 
@@ -60,6 +65,17 @@ function createReadyModel(
   const selectionGroup = option.type_name ?? getSelectionGroup(itemId);
   const selection = state.selections[selectionGroup];
   const activeRecolor = selection?.recolor ?? selectedColors[selectionGroup];
+  const customMatch = /^custom-([\da-f]{6})$/i.exec(activeRecolor ?? "");
+  const customColor =
+    (customMatch ? `#${customMatch[1]}` : undefined) ??
+    option.colors?.[Math.floor((option.colors.length - 1) / 2)] ??
+    "#808080";
+  const customKey = customColorKey(customColor);
+  const customPalette = customKey
+    ? getTargetPalette(catalog, option.material, customKey).unwrapOr(
+        option.colors ?? [],
+      )
+    : (option.colors ?? []);
   const versions = option.versions.map((category) => {
     const [material, version] = category.split(".");
     const path = `${itemId}-${option.idx}-${category}`;
@@ -117,6 +133,12 @@ function createReadyModel(
       (total, version) => total + version.tiles.length,
       0,
     ),
+    customColor,
+    customPalette,
+    selectCustomColor: (color: string) => {
+      const key = customColorKey(color);
+      if (key) select(key);
+    },
     versions,
   };
 }

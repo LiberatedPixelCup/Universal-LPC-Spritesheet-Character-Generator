@@ -32,7 +32,7 @@ export async function scrollVisualCaptureToTop(page: Page): Promise<void> {
  * Await catalog readiness when the build exposes
  * `globalThis.__LPC_waitCatalogAllReady` (see `sources/state/catalog.ts`).
  * Otherwise, if `__LPC_arePaletteModalMetadataChunksReady` exists, wait until it is true
- * (so palette / skintone modals are not opened while the UI still says “Loading layer data…”).
+ * (so palette controls are not shown while the UI still says “Loading layer data…”).
  * Legacy dists without those hooks: only then fall back to “#mithril-filters”
  * no longer showing the first-paint loading shell (or the older root spinner).
  */
@@ -119,57 +119,12 @@ export async function gotoHomepageReady(
 }
 
 /**
- * Predicate for `page.waitForFunction` (executes in the browser).
- * True when the palette modal exists, has at least one variant canvas, and each canvas’s
- * top-left sample has some non-transparent pixels (async draws have finished).
+ * Expands Head → Heads → Human Heads → Human Male and scrolls the inline
+ * Skintone color picker into view. The top-level "Head" row must be expanded first.
  */
-function paletteModalPreviewCanvasesHaveOpaquePixels(): boolean {
-  const modal = document.querySelector(".palette-modal");
-  if (!modal) {
-    return false;
-  }
-  const canvases = modal.querySelectorAll("canvas.variant-canvas");
-  if (canvases.length === 0) {
-    return false;
-  }
-  for (const node of canvases) {
-    if (!(node instanceof HTMLCanvasElement)) {
-      return false;
-    }
-    const ctx = node.getContext("2d", { willReadFrequently: true });
-    if (!ctx || node.width < 1 || node.height < 1) {
-      return false;
-    }
-    const w = Math.min(32, node.width);
-    const h = Math.min(32, node.height);
-    const d = ctx.getImageData(0, 0, w, h).data;
-    let hasOpaque = false;
-    for (let i = 3; i < d.length; i += 4) {
-      if (d[i] !== 0) {
-        hasOpaque = true;
-        break;
-      }
-    }
-    if (!hasOpaque) {
-      return false;
-    }
-  }
-  return true;
-}
-
-/**
- * Expands Head → Heads → Human Heads → Human Male, then opens the Skintone palette modal.
- * (The top-level "Head" row must be expanded before "Heads" is visible.)
- *
- * Use `forComputedStyleDump: true` for `dump-computed-styles` only: keep Argos/strict
- * waits for `data-previews-ready` and canvas pixels, but do not require them for style
- * text (stale dist / GPU can leave them unset forever).
- */
-export async function openHumanMaleSkintonePalette(
+export async function openHumanMaleSkintoneColorPicker(
   page: Page,
-  opts: { forComputedStyleDump?: boolean } = {},
 ): Promise<void> {
-  const { forComputedStyleDump = false } = opts;
   const tree = page.locator("#chooser-column");
   const clickTreeLabel = async (exact: string) => {
     const row = tree.locator("div.tree-label").filter({
@@ -185,56 +140,14 @@ export async function openHumanMaleSkintonePalette(
   await clickTreeLabel("Human Heads");
   await clickTreeLabel("Human Male");
 
-  const skintone = tree
+  const skintoneLabel = tree
     .locator(".palette-recolor-item label")
     .filter({ hasText: /^Skintone$/ });
-  skintone.evaluate((el) => (el.style.scrollMarginTop = "-12px"));
-  await skintone.scrollIntoViewIfNeeded();
-  await skintone.click();
-
-  await page.locator(".palette-modal").waitFor({ state: "visible" });
-  if (forComputedStyleDump) {
-    try {
-      await page
-        .locator('.palette-modal[data-previews-ready="true"]')
-        .waitFor({ state: "visible", timeout: 45_000 });
-    } catch {
-      /* Modal is open; enough for getComputedStyle on palette chrome if previews stall. */
-    }
-  } else {
-    await page
-      .locator('.palette-modal[data-previews-ready="true"]')
-      .waitFor({ state: "visible", timeout: 120_000 });
-  }
-  if (!forComputedStyleDump) {
-    /* Counter + data attribute can settle before GPU/canvas pixels are visible; sample alpha. */
-    await page.waitForFunction(
-      paletteModalPreviewCanvasesHaveOpaquePixels,
-      undefined,
-      { timeout: 120_000 },
-    );
-  } else {
-    try {
-      await page.waitForFunction(
-        paletteModalPreviewCanvasesHaveOpaquePixels,
-        undefined,
-        { timeout: 20_000 },
-      );
-    } catch {
-      /* best-effort for dumps */
-    }
-  }
-  /* Last click leaves the pointer over the tree; :hover adds white-ter on variant tiles and * differs by viewport. Move off so Argos + computed-style dumps match across breakpoints. */
+  const picker = skintoneLabel
+    .locator("xpath=..")
+    .locator(".palette-color-picker");
+  await picker.scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
-}
-
-/**
- * Closes the skintone / palette modal if it is open (overlay click).
- */
-export async function closeSkintonePaletteModal(page: Page): Promise<void> {
-  const overlay = page.locator(".palette-modal-overlay");
-  await overlay.click({ position: { x: 2, y: 2 } });
-  await page.locator(".palette-modal").waitFor({ state: "hidden" });
 }
 
 /**

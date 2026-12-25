@@ -295,6 +295,59 @@ describe("state/hash.ts", () => {
       });
     });
 
+    it("restores custom recolor values from the URL hash", () => {
+      setHash("#body=Body_custom-12abef");
+      seedCatalog(catalogWriter, {
+        body: {
+          type_name: "body",
+          name: "Body",
+          recolors: [
+            {
+              material: "body",
+              palettes: ["ulpc"],
+              variants: ["light", "bronze"],
+            },
+          ],
+        },
+      });
+
+      loadSelectionsFromHash(catalog, state);
+
+      expect(state.selections.body.recolor).to.equal("custom-12abef");
+    });
+
+    it("restores custom sub-color values from the URL hash", () => {
+      setHash("#head=Human_Male_light&eyes=Eyes_custom-12abef");
+      seedCatalog(catalogWriter, {
+        human_male: {
+          type_name: "head",
+          name: "Human Male",
+          recolors: [
+            {
+              material: "body",
+              palettes: ["ulpc"],
+              variants: ["light"],
+            },
+            {
+              type_name: "eyes",
+              label: "Eyes",
+              material: "eye",
+              palettes: ["ulpc"],
+              variants: ["blue"],
+            },
+          ],
+        },
+      });
+
+      loadSelectionsFromHash(catalog, state);
+
+      expect(state.selections.eyes).to.include({
+        itemId: "human_male",
+        subId: 1,
+        recolor: "custom-12abef",
+      });
+    });
+
     it("should load multiple recolor options", () => {
       setHash("#body=Body_light&eyes=Eyes_blue");
       seedCatalog(catalogWriter, {

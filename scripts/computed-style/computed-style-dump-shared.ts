@@ -6,8 +6,7 @@
 import { chromium, type BrowserContext, type Page } from "playwright";
 import {
   gotoHomepageReady,
-  openHumanMaleSkintonePalette,
-  closeSkintonePaletteModal,
+  openHumanMaleSkintoneColorPicker,
   openLicenseAnimationAdvancedAndSearchArm,
 } from "../../tests/visual/home-helpers.ts";
 
@@ -76,7 +75,7 @@ export function lpcComputedStyleLog(...parts: unknown[]): void {
 
 /**
  * Computed-style dump “pages” — same sequence as tests/visual/home.spec.js / Argos:
- * homepage → human-male-skintone → (close modal) filters-search-arm.
+ * homepage → human-male-skintone → filters-search-arm.
  */
 export const COMPUTED_STYLE_DUMP_PAGES: readonly ComputedStyleDumpPage[] = [
   "homepage",
@@ -193,7 +192,7 @@ export const COMPUTED_STYLE_PROPS = [
 /**
  * Label + selector (first match). Order: page shell → columns → mithril mount → download → filters
  * (License/Animation header rows, etc.) → category tree → credits (stacked file blocks) → advanced →
- * preview → palette modal (after openHumanMaleSkintonePalette in dumpComputedStylesForUrl).
+ * preview → skintone color picker (after openHumanMaleSkintoneColorPicker in dumpComputedStylesForUrl).
  *
  * Optional per target:
  * - `omitProps`: skip listed properties for noisy or deliberate parity cases only. Avoid omitting
@@ -656,72 +655,18 @@ export const COMPUTED_STYLE_TARGETS: ComputedStyleTarget[] = [
     rectPrecision: "fine",
   },
   /*
-   * Skintone palette modal (same navigation as tests/visual/home.spec.js + Argos
-   * *-human-male-skintone). Dumps run openHumanMaleSkintonePalette after gotoHomepageReady.
+   * Skintone color picker (same navigation as tests/visual/home.spec.js + Argos
+   * *-human-male-skintone). Dumps run openHumanMaleSkintoneColorPicker after gotoHomepageReady.
    */
   {
-    label: "palette modal overlay",
-    selector: ".palette-modal-overlay",
-  },
-  {
-    label: "palette modal root",
-    selector: ".palette-modal",
-    omitProps: ["height"],
-    omitDumpLines: ["__box", "__offset"],
+    label: "skintone inline color picker",
+    selector: "#chooser-column .palette-recolor-item .palette-color-picker",
     includeRect: true,
   },
   {
-    label: "palette modal header",
-    selector: ".palette-modal header",
+    label: "skintone inline color picker label",
+    selector: "#chooser-column .palette-recolor-item label",
     includeRect: true,
-  },
-  {
-    label: "palette modal title (h4)",
-    selector: ".palette-modal header h4",
-    includeRect: true,
-  },
-  {
-    label: "palette modal close button",
-    selector: ".palette-modal header button",
-    /* Chromium serializes font-family with/without quotes around system-ui depending on cascade source. */
-    omitProps: ["font", "font-family"],
-    includeRect: true,
-  },
-  {
-    label: "palette modal section (scroll body)",
-    selector: ".palette-modal section",
-    omitProps: ["height"],
-    omitDumpLines: ["__box", "__offset"],
-  },
-  {
-    label: "palette modal tree row (.tree-label)",
-    selector: ".palette-modal .tree-label",
-    includeRect: true,
-  },
-  {
-    label: "palette modal version label (.palette-version)",
-    selector: ".palette-modal .palette-version",
-  },
-  {
-    label: "palette modal variant display name",
-    selector: ".palette-modal .variant-display-name",
-  },
-  {
-    label: "palette modal variant item (link-light / selected)",
-    selector: ".palette-modal .variant-item.has-background-link-light",
-  },
-  {
-    label: "palette modal variant item (not link-light)",
-    selector: ".palette-modal .variant-item:not(.has-background-link-light)",
-    omitProps: ["background-color"],
-  },
-  {
-    label: "palette modal variant canvas",
-    selector: ".palette-modal canvas.variant-canvas",
-  },
-  {
-    label: "palette modal swatch (.palette-swatch)",
-    selector: ".palette-modal .palette-swatch",
   },
   { label: "collapsible header (first)", selector: ".collapsible-header" },
   {
@@ -1249,21 +1194,19 @@ export async function dumpComputedStylesForUrl(
     lpcComputedStyleLog(`gotoHomepageReady done +${Date.now() - t1}ms`);
 
     if (dumpPage === "human-male-skintone") {
-      lpcComputedStyleLog("openHumanMaleSkintonePalette…");
+      lpcComputedStyleLog("openHumanMaleSkintoneColorPicker…");
       const t2 = Date.now();
-      await openHumanMaleSkintonePalette(page, { forComputedStyleDump: true });
+      await openHumanMaleSkintoneColorPicker(page);
       lpcComputedStyleLog(
-        `openHumanMaleSkintonePalette done +${Date.now() - t2}ms`,
+        `openHumanMaleSkintoneColorPicker done +${Date.now() - t2}ms`,
       );
     } else if (dumpPage === "filters-search-arm") {
-      lpcComputedStyleLog("openHumanMaleSkintonePalette (filters path)…");
+      lpcComputedStyleLog("openHumanMaleSkintoneColorPicker (filters path)…");
       const t2 = Date.now();
-      await openHumanMaleSkintonePalette(page, { forComputedStyleDump: true });
+      await openHumanMaleSkintoneColorPicker(page);
       lpcComputedStyleLog(
-        `openHumanMaleSkintonePalette done +${Date.now() - t2}ms`,
+        `openHumanMaleSkintoneColorPicker done +${Date.now() - t2}ms`,
       );
-      lpcComputedStyleLog("closeSkintonePaletteModal…");
-      await closeSkintonePaletteModal(page);
       lpcComputedStyleLog("openLicenseAnimationAdvancedAndSearchArm…");
       const t3 = Date.now();
       await openLicenseAnimationAdvancedAndSearchArm(page);
