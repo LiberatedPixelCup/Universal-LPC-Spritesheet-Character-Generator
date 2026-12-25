@@ -301,6 +301,46 @@ describe("ItemWithVariants", function () {
     assert.deepEqual(state.selections, {});
   });
 
+  it("toggles the selected variant by clicking its preview canvas", function () {
+    const meta = seedVariantItem();
+    state.expandedNodes.iwv_cloak = true;
+
+    m.render(
+      host,
+      m(ItemWithVariants, {
+        itemId: "iwv_cloak",
+        meta,
+        isSearchMatch: false,
+        isCompatible: true,
+        tooltipText: "tip",
+        showItemTooltips: true,
+        catalog,
+        state,
+      }),
+    );
+
+    host.querySelector("canvas.variant-canvas").click();
+    m.redraw.sync();
+    assert.strictEqual(state.selections.cloak.variant, "dark_blue");
+
+    m.render(
+      host,
+      m(ItemWithVariants, {
+        itemId: "iwv_cloak",
+        meta,
+        isSearchMatch: false,
+        isCompatible: true,
+        tooltipText: "tip",
+        showItemTooltips: true,
+        catalog,
+        state,
+      }),
+    );
+    host.querySelector("canvas.variant-canvas").click();
+    m.redraw.sync();
+    assert.deepEqual(state.selections, {});
+  });
+
   it("does not select when the item is marked incompatible", function () {
     const meta = seedVariantItem();
 

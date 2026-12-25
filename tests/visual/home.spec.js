@@ -125,6 +125,13 @@ test("starts in dark mode and toggles to light mode", async ({ page }) => {
   expect(await page.evaluate(() => localStorage.getItem("lpc-theme"))).toBe(
     "dark",
   );
+
+  await page.reload();
+  await gotoHomepageReady(page, BASE_URL);
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await expect(
+    page.getByRole("button", { name: "Switch to light mode" }),
+  ).toBeVisible();
 });
 
 test.describe("Homepage — full page", () => {

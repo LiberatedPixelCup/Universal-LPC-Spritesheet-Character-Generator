@@ -103,6 +103,7 @@ export const ItemWithRecolors: m.Component<
                           isSelected,
                         "is-not-compatible": !isCompatible,
                       }),
+                      onclick: model.toggleSelection,
                     },
                     [
                       m("canvas.variant-canvas.box.p-0", {
@@ -190,7 +191,7 @@ export const ItemWithRecolors: m.Component<
                     },
                     onclick: (e: MouseEvent) => {
                       e.stopPropagation();
-                      paletteOptions[0]?.prepareSelection();
+                      model.toggleSelection();
                     },
                   },
                   [

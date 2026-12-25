@@ -20,6 +20,7 @@ export type ItemWithRecolorsModel = {
   readonly paletteOptions: readonly RecolorPaletteOptionModel[];
   readonly selectedColors: Record<string, string>;
   toggle(): void;
+  toggleSelection(): void;
   drawPreview(
     canvas: HTMLCanvasElement,
     colors?: Record<string, string>,
@@ -79,8 +80,9 @@ export const itemWithRecolorsModelFactory = {
     const nodePath = meta.name === "Body Color" ? "body-body" : itemId;
     const isExpanded = state.expandedNodes[nodePath] || false;
     const group = getSelectionGroup(itemId);
-    const selection = state.selections[group];
-    const isSelected = selection?.itemId === itemId;
+    const isSelected = Object.values(state.selections).some(
+      (selectedItem) => selectedItem.itemId === itemId,
+    );
     const [paletteOptions, selectedColors] = isExpanded
       ? getPaletteOptions(catalog, state, itemId, meta)
       : [[], {}];
@@ -142,6 +144,32 @@ export const itemWithRecolorsModelFactory = {
       selectedColors,
       toggle: () => {
         state.expandedNodes[nodePath] = !state.expandedNodes[nodePath];
+      },
+      toggleSelection: () => {
+        if (!isCompatible) return;
+        if (isSelected) {
+          for (const [selectionGroup, selectedItem] of Object.entries(
+            state.selections,
+          )) {
+            if (selectedItem.itemId === itemId) {
+              delete state.selections[selectionGroup];
+            }
+          }
+          return;
+        }
+
+        optionModels[0]?.prepareSelection();
+        if (state.selections[group]?.itemId === itemId) return;
+
+        const firstOption = optionModels[0];
+        const defaultRecolor =
+          meta.recolors[0]?.variants?.[0] ??
+          (meta.recolors[0]?.source && firstOption
+            ? customColorKey(firstOption.color)
+            : null) ??
+          meta.recolors[0]?.base ??
+          "";
+        selectItem(state, itemId, defaultRecolor);
       },
       drawPreview: (canvas, colors = selectedColors, isCancelled) =>
         drawRecolorPreview(

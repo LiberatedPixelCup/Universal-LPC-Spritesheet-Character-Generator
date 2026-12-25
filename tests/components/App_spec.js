@@ -263,4 +263,88 @@ describe("App", function () {
     m.redraw.sync();
     assert.isAbove(getSetHashCalledTimes(), afterBody);
   });
+
+  it("undoes and redoes character edits with Ctrl+Z and Ctrl+Y", function () {
+    state.previewBootstrapRenderDone = true;
+    m.mount(host, {
+      view: appView,
+    });
+
+    state.selections = {
+      body: { itemId: "item1", variant: null, recolor: "light", name: "Body" },
+    };
+    m.redraw.sync();
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "z", ctrlKey: true, bubbles: true }),
+    );
+    m.redraw.sync();
+    assert.deepEqual(state.selections, {});
+
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "y", ctrlKey: true, bubbles: true }),
+    );
+    m.redraw.sync();
+    assert.deepEqual(state.selections.body, {
+      itemId: "item1",
+      variant: null,
+      recolor: "light",
+      name: "Body",
+    });
+  });
+
+  it("undoes and redoes body type edits with Ctrl+Shift+Z", function () {
+    state.previewBootstrapRenderDone = true;
+    m.mount(host, {
+      view: appView,
+    });
+
+    state.bodyType = "female";
+    m.redraw.sync();
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "z",
+        ctrlKey: true,
+        bubbles: true,
+      }),
+    );
+    m.redraw.sync();
+    assert.strictEqual(state.bodyType, "male");
+
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "z",
+        ctrlKey: true,
+        shiftKey: true,
+        bubbles: true,
+      }),
+    );
+    m.redraw.sync();
+    assert.strictEqual(state.bodyType, "female");
+  });
+
+  it("leaves text field undo shortcuts to the browser", function () {
+    state.previewBootstrapRenderDone = true;
+    m.mount(host, {
+      view: appView,
+    });
+    state.selections = { body: { itemId: "item1", name: "Body" } };
+    m.redraw.sync();
+
+    const input = document.createElement("input");
+    document.body.appendChild(input);
+    const event = new KeyboardEvent("keydown", {
+      key: "z",
+      ctrlKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    input.dispatchEvent(event);
+
+    assert.isFalse(event.defaultPrevented);
+    assert.deepEqual(state.selections.body, {
+      itemId: "item1",
+      name: "Body",
+    });
+    input.remove();
+  });
 });

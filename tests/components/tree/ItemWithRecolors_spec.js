@@ -407,6 +407,52 @@ describe("ItemWithRecolors", function () {
     assert.strictEqual(state.selections.clothes.recolor, "custom-123456");
   });
 
+  it("toggles the item from its preview with default or selected colors", function () {
+    const meta = seedRecolorShirt();
+    state.expandedNodes.iwr_shirt = true;
+    mountItem(meta);
+
+    host.querySelector("canvas.variant-canvas").click();
+    m.redraw.sync();
+    assert.strictEqual(state.selections.clothes.itemId, "iwr_shirt");
+    assert.strictEqual(state.selections.clothes.recolor, "red");
+
+    host.querySelector("canvas.variant-canvas").click();
+    m.redraw.sync();
+    assert.deepEqual(state.selections, {});
+
+    state.selections.clothes = {
+      itemId: "iwr_shirt",
+      name: "Recolor Tee (bluegray)",
+      variant: null,
+      recolor: "bluegray",
+    };
+    m.redraw.sync();
+
+    host.querySelector("canvas.variant-canvas").click();
+    m.redraw.sync();
+    assert.deepEqual(state.selections, {});
+  });
+
+  it("removes all item channels when only a secondary color is selected", function () {
+    seedItems({
+      iwr_hair: liteItem("Tied Hair", "hair", hairRecolors()),
+    });
+    const meta = catalog.getItemMerged("iwr_hair").unwrapOr(null);
+    state.selections.hair_tie = {
+      itemId: "iwr_hair",
+      subId: 1,
+      variant: null,
+      recolor: "bluegray",
+      name: "Hair Tie (bluegray)",
+    };
+
+    const canvas = renderExpanded("iwr_hair", meta);
+    canvas.click();
+
+    assert.deepEqual(state.selections, {});
+  });
+
   it("uses compact canvas sizing when compactDisplay is enabled", function () {
     const meta = seedRecolorShirt();
     state.compactDisplay = true;
@@ -498,23 +544,23 @@ describe("ItemWithRecolors", function () {
       assertPalettePickerVisible();
     });
 
-    it("keeps the selected asset and color when its preview is clicked", function () {
+    it("deselects the selected asset when its preview is clicked", function () {
       const { a } = seedTwoShirts();
       selectShirtARed();
 
       clickPreviewAndReconcile("iwr_shirt", a);
 
-      assert.strictEqual(state.selections.clothes.itemId, "iwr_shirt");
-      assert.strictEqual(state.selections.clothes.recolor, "red");
+      assert.strictEqual(state.selections.clothes, undefined);
       assertPalettePickerVisible();
     });
 
-    it("does not select a color just by opening an asset preview", function () {
+    it("selects the default color when its preview is clicked without a selection", function () {
       const { a } = seedTwoShirts();
 
       clickPreviewAndReconcile("iwr_shirt", a);
 
-      assert.strictEqual(state.selections.clothes, undefined);
+      assert.strictEqual(state.selections.clothes.itemId, "iwr_shirt");
+      assert.strictEqual(state.selections.clothes.recolor, "red");
       assertPalettePickerVisible();
     });
 
