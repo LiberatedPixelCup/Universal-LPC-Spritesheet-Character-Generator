@@ -15,6 +15,7 @@ import {
   isNodeAnimationCompatible,
 } from "../state/filters.ts";
 import { BODY_TYPES } from "../state/constants.ts";
+import { savePersistentPreferences } from "../state/preferences.ts";
 import { capitalize, matchesSearch, nodeHasMatches } from "../utils/helpers.ts";
 import {
   itemWithVariantsModelFactory,
@@ -329,9 +330,11 @@ export const categoryTreeModelFactory = {
       },
       toggleCompactDisplay: () => {
         state.compactDisplay = !state.compactDisplay;
+        savePersistentPreferences(state);
       },
       setMatchBodyColor: (enabled) => {
         state.matchBodyColorEnabled = enabled;
+        savePersistentPreferences(state);
         if (!enabled) return;
         const body = state.selections[getSelectionGroup("body-body")];
         if (body?.variant) {

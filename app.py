@@ -124,7 +124,7 @@ def main() -> int:
     try:
         wait_for_vite(vite)
         webview.create_window("LPC Spritesheet Character Generator", URL)
-        webview.start()
+        webview.start(private_mode=False)
     except RuntimeError as error:
         print(f"Não foi possível iniciar o app: {error}", file=sys.stderr)
         return 1

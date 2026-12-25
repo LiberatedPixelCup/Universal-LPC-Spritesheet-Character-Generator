@@ -7,6 +7,7 @@ import {
   serializeLayersForJson,
 } from "../state/json.ts";
 import type { State } from "../state/state.ts";
+import { savePersistentPreferences } from "../state/preferences.ts";
 import {
   exportIndividualFrames,
   exportSplitAnimations,
@@ -98,6 +99,7 @@ export const downloadModelFactory = {
           const json = await navigator.clipboard.readText();
           debugLog(json);
           Object.assign(state, importStateFromJSON(catalog, state, json));
+          savePersistentPreferences(state);
           return { kind: "success" };
         } catch (error) {
           return { kind: "failure", error };

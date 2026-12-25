@@ -1,7 +1,8 @@
 // Main app component
 import m from "mithril";
 import type { Selections, State } from "../state/state.ts";
-import { syncSelectionsToHash } from "../state/hash.ts";
+import { getHash, syncSelectionsToHash } from "../state/hash.ts";
+import { savePersistentCharacterHash } from "../state/preferences.ts";
 import type { CatalogReader } from "../state/catalog.ts";
 import { Download } from "./download/Download.ts";
 import { FiltersPanel } from "./FiltersPanel.ts";
@@ -154,6 +155,7 @@ export const App: m.Component<AppAttrs, AppState> = {
       currentCustomZPos !== vnode.state.prevCustomZPos
     ) {
       syncSelectionsToHash(catalog, state);
+      savePersistentCharacterHash(getHash());
       if (window.canvasRenderer) {
         // Render to offscreen canvas (async)
         renderCharacter(catalog, state, state.selections, state.bodyType).then(

@@ -16,6 +16,7 @@ import {
 import { ScrollableContainer } from "./ScrollableContainer.ts";
 import { PreviewMetadataLoadingOverlay } from "./PreviewMetadataLoadingOverlay.ts";
 import type { CatalogReader } from "../../state/catalog.ts";
+import { savePersistentPreferences } from "../../state/preferences.ts";
 
 type SpritesheetCanvasAttrs = {
   state: State;
@@ -175,6 +176,7 @@ export const FullSpritesheetPreview: m.Component<
                     onchange: (e: Event) => {
                       const target = e.target as HTMLInputElement;
                       state.showTransparencyGrid = target.checked;
+                      savePersistentPreferences(state);
                       m.redraw();
                     },
                   }),
@@ -185,9 +187,10 @@ export const FullSpritesheetPreview: m.Component<
                 m("label.checkbox", [
                   m("input[type=checkbox]", {
                     checked: state.applyTransparencyMask,
-                    onclick: (e: Event) => {
+                    onchange: (e: Event) => {
                       const target = e.target as HTMLInputElement;
                       state.applyTransparencyMask = target.checked;
+                      savePersistentPreferences(state);
                       m.redraw();
                     },
                   }),

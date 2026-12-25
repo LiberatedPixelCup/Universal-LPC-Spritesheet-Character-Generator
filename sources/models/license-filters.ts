@@ -2,6 +2,7 @@ import { LICENSE_CONFIG } from "../state/constants.ts";
 import type { CatalogReader } from "../state/catalog.ts";
 import { isItemLicenseCompatible } from "../state/filters.ts";
 import type { State } from "../state/state.ts";
+import { savePersistentPreferences } from "../state/preferences.ts";
 
 export type LicenseFilterOptionModel = {
   readonly key: string;
@@ -55,6 +56,7 @@ export const licenseFiltersModelFactory = {
         enabled: Boolean(state.enabledLicenses[license.key]),
         setEnabled(enabled) {
           state.enabledLicenses[license.key] = enabled;
+          savePersistentPreferences(state);
         },
       })),
       incompatibleCount,

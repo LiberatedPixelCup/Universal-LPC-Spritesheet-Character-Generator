@@ -11,6 +11,10 @@ import {
   setStateDeps,
   createState,
 } from "../../sources/state/state.ts";
+import {
+  loadPersistentPreferences,
+  savePersistentPreferences,
+} from "../../sources/state/preferences.ts";
 let state;
 import { createCatalog } from "../../sources/state/catalog.ts";
 import { expect } from "chai";
@@ -18,6 +22,8 @@ import sinon from "sinon";
 import { describe, it, beforeEach, afterEach } from "mocha-globals";
 
 describe("state/state.ts", () => {
+  let previousPreferences;
+
   it("creates isolated application state instances", () => {
     const first = createState();
     const second = createState();
@@ -32,6 +38,8 @@ describe("state/state.ts", () => {
   });
 
   beforeEach(() => {
+    previousPreferences = localStorage.getItem("lpc-preferences");
+    localStorage.removeItem("lpc-preferences");
     configureStateCatalog(createCatalog().reader);
     resetStateDeps();
     state = createState();
@@ -39,6 +47,82 @@ describe("state/state.ts", () => {
 
   afterEach(() => {
     resetStateDeps();
+    if (previousPreferences === null) {
+      localStorage.removeItem("lpc-preferences");
+    } else {
+      localStorage.setItem("lpc-preferences", previousPreferences);
+    }
+  });
+
+  describe("persistent preferences", () => {
+    it("restores saved options and keeps defaults for unknown keys", () => {
+      localStorage.setItem(
+        "lpc-preferences",
+        JSON.stringify({
+          selectedAnimation: "idle",
+          showTransparencyGrid: false,
+          applyTransparencyMask: true,
+          matchBodyColorEnabled: false,
+          compactDisplay: true,
+          enabledLicenses: { CC0: false, "CC-BY": true, unknown: false },
+          enabledAnimations: { walk: true, slash: false, unknown: true },
+        }),
+      );
+
+      loadPersistentPreferences(state);
+
+      expect(state.selectedAnimation).to.equal("idle");
+      expect(state.showTransparencyGrid).to.be.false;
+      expect(state.applyTransparencyMask).to.be.true;
+      expect(state.matchBodyColorEnabled).to.be.false;
+      expect(state.compactDisplay).to.be.true;
+      expect(state.enabledLicenses.CC0).to.be.false;
+      expect(state.enabledLicenses["CC-BY"]).to.be.true;
+      expect(state.enabledLicenses.unknown).to.be.undefined;
+      expect(state.enabledAnimations.walk).to.be.true;
+      expect(state.enabledAnimations.slash).to.be.false;
+      expect(state.enabledAnimations.unknown).to.be.undefined;
+    });
+
+    it("ignores invalid stored values and invalid JSON", () => {
+      localStorage.setItem(
+        "lpc-preferences",
+        JSON.stringify({
+          selectedAnimation: "not-an-animation",
+          showTransparencyGrid: "false",
+          enabledLicenses: null,
+        }),
+      );
+      loadPersistentPreferences(state);
+      expect(state.selectedAnimation).to.equal("walk");
+      expect(state.showTransparencyGrid).to.be.true;
+      expect(state.enabledLicenses.CC0).to.be.true;
+
+      const originalConsoleError = console.error;
+      console.error = () => {};
+      try {
+        localStorage.setItem("lpc-preferences", "{");
+        loadPersistentPreferences(state);
+      } finally {
+        console.error = originalConsoleError;
+      }
+      expect(state.showTransparencyGrid).to.be.true;
+    });
+
+    it("saves preferences without storing selections or transient state", () => {
+      state.showTransparencyGrid = false;
+      state.applyTransparencyMask = true;
+      state.selectedAnimation = "idle";
+      state.selections = { body: { itemId: "body", name: "Body" } };
+
+      savePersistentPreferences(state);
+
+      const saved = JSON.parse(localStorage.getItem("lpc-preferences"));
+      expect(saved.showTransparencyGrid).to.be.false;
+      expect(saved.applyTransparencyMask).to.be.true;
+      expect(saved.selectedAnimation).to.equal("idle");
+      expect(saved.selections).to.be.undefined;
+    });
   });
 
   describe("getSelectionGroup", () => {
@@ -233,6 +317,28 @@ describe("state/state.ts", () => {
       await initState(state);
 
       expect(selectDefaultsStub.calledOnce).to.be.true;
+    });
+
+    it("restores preferences before loading hash selections", async () => {
+      localStorage.setItem(
+        "lpc-preferences",
+        JSON.stringify({ showTransparencyGrid: false }),
+      );
+      const loadSelectionsFromHash = sinon.stub().callsFake(() => {
+        expect(state.showTransparencyGrid).to.be.false;
+        state.selections = { body: { itemId: "body" } };
+      });
+      setStateDeps({
+        loadSelectionsFromHash,
+        selectDefaults: sinon.stub().resolves(),
+        getCanvasRenderer: () => undefined,
+        redraw: sinon.stub(),
+      });
+
+      await initState(state);
+
+      expect(loadSelectionsFromHash.calledOnce).to.be.true;
+      expect(state.showTransparencyGrid).to.be.false;
     });
 
     it("redraws when hash produced selections and canvas renderer exists", async () => {

@@ -136,6 +136,14 @@ describe("AnimationPreview", function () {
     assert.strictEqual(vnode.state.zoomLevel, 1.75);
   });
 
+  it("renders the selected animation from state after preference restoration", function () {
+    state.selectedAnimation = "slash";
+    m.mount(host, { view: () => m(AnimationPreview, { catalog, state }) });
+
+    assert.strictEqual(host.querySelector("select").value, "slash");
+    assert.include(host.textContent, ANIMATION_CONFIGS.slash.cycle.join("-"));
+  });
+
   it("repaints the preview canvas when preview zoom changes", function () {
     m.mount(host, { view: () => m(AnimationPreview, { catalog, state }) });
 

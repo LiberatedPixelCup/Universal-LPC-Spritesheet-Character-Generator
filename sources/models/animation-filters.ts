@@ -2,6 +2,7 @@ import { ANIMATIONS } from "../state/constants.ts";
 import type { CatalogReader } from "../state/catalog.ts";
 import { isItemAnimationCompatible } from "../state/filters.ts";
 import type { State } from "../state/state.ts";
+import { savePersistentPreferences } from "../state/preferences.ts";
 
 export type AnimationFilterOptionModel = {
   readonly value: string;
@@ -47,6 +48,7 @@ export const animationFiltersModelFactory = {
         enabled: Boolean(state.enabledAnimations[animation.value]),
         setEnabled(enabled) {
           state.enabledAnimations[animation.value] = enabled;
+          savePersistentPreferences(state);
         },
       })),
       incompatibleCount,

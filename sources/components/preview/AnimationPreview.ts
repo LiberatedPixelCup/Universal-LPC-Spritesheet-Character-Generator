@@ -18,6 +18,7 @@ import PinchToZoom from "./PinchToZoom.ts";
 import { ScrollableContainer } from "./ScrollableContainer.ts";
 import { PreviewMetadataLoadingOverlay } from "./PreviewMetadataLoadingOverlay.ts";
 import type { CatalogReader } from "../../state/catalog.ts";
+import { savePersistentPreferences } from "../../state/preferences.ts";
 
 type PreviewCanvasAttrs = {
   state: State;
@@ -147,6 +148,11 @@ export const AnimationPreview: m.Component<
   },
   view(vnode) {
     const { catalog, state } = vnode.attrs;
+    if (vnode.state.selectedAnimation !== state.selectedAnimation) {
+      vnode.state.selectedAnimation = state.selectedAnimation;
+      const frames = setPreviewAnimation(state.selectedAnimation);
+      vnode.state.frameCycle = frames ? frames.join("-") : "";
+    }
     const customAnims = Object.keys(getCustomAnimations());
     const allAnimations: AnimationOption[] = [
       ...ANIMATIONS,
@@ -196,6 +202,7 @@ export const AnimationPreview: m.Component<
                             vnode.state.selectedAnimation = target.value;
                             state.selectedAnimation =
                               vnode.state.selectedAnimation;
+                            savePersistentPreferences(state);
                             if (window.canvasRenderer) {
                               const frames = setPreviewAnimation(target.value);
                               vnode.state.frameCycle = frames

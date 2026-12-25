@@ -134,6 +134,41 @@ test("starts in dark mode and toggles to light mode", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("persists spritesheet preview options across reloads", async ({
+  page,
+}) => {
+  await gotoHomepageReady(page, BASE_URL);
+
+  await page.getByLabel("Show transparency grid").uncheck();
+  await page.getByLabel("Replace Mask (Pink)").check();
+
+  await page.reload();
+  await gotoHomepageReady(page, BASE_URL);
+
+  await expect(page.getByLabel("Show transparency grid")).not.toBeChecked();
+  await expect(page.getByLabel("Replace Mask (Pink)")).toBeChecked();
+});
+
+test("restores the last character when reopening without a URL hash", async ({
+  page,
+}) => {
+  await gotoHomepageReady(page, BASE_URL);
+  await page.getByRole("button", { name: "Female", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Female", exact: true }),
+  ).toHaveClass(/is-primary/);
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem("lpc-character-hash")))
+    .toContain("sex=female");
+
+  await page.goto(BASE_URL);
+  await gotoHomepageReady(page, BASE_URL);
+
+  await expect(
+    page.getByRole("button", { name: "Female", exact: true }),
+  ).toHaveClass(/is-primary/);
+});
+
 test.describe("Homepage — full page", () => {
   test("mobile viewport", async ({ page }) => {
     await homepageAndSkintonePalette(page, VIEWPORTS.mobile, "index-mobile");

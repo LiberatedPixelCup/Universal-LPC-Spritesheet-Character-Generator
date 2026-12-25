@@ -1,7 +1,15 @@
 // Global state and state operations
 import m from "mithril";
 import { LICENSE_CONFIG, ANIMATIONS, BODY_TYPES } from "./constants.ts";
-import { syncSelectionsToHash, loadSelectionsFromHash } from "./hash.ts";
+import {
+  syncSelectionsToHash,
+  loadSelectionsFromHash,
+  getHash,
+} from "./hash.ts";
+import {
+  loadPersistentCharacterHash,
+  loadPersistentPreferences,
+} from "./preferences.ts";
 import type { CatalogReader, ItemMerged } from "./catalog.ts";
 import { renderCharacter } from "../canvas/renderer.ts";
 
@@ -36,14 +44,18 @@ export type State = {
   selections: Selections;
   bodyType: string;
 
-  // potentially saved in future
+  // persisted in browser preferences, separately from the shareable URL
   selectedAnimation: string;
-  expandedNodes: Record<string, boolean>;
-  searchQuery: string;
   showTransparencyGrid: boolean;
   applyTransparencyMask: boolean;
   matchBodyColorEnabled: boolean;
   compactDisplay: boolean;
+  enabledLicenses: Record<string, boolean>;
+  enabledAnimations: Record<string, boolean>;
+
+  // transient UI state (never saved)
+  expandedNodes: Record<string, boolean>;
+  searchQuery: string;
   customUploadedImage: HTMLImageElement | null;
   customImageZPos: number;
   previewCanvasZoomLevel: number;
@@ -52,9 +64,6 @@ export type State = {
   previewBootstrapRenderDone: boolean;
   /** Mirrored from `renderCharacter` compositing (see `renderer.ts`). */
   isRenderingCharacter: boolean;
-  enabledLicenses: Record<string, boolean>;
-  enabledAnimations: Record<string, boolean>;
-
   // transient (never saved)
   zipByAnimation: ZipMode;
   zipByItem: ZipMode;
@@ -74,7 +83,7 @@ type StateDeps = {
     selections: Selections,
     bodyType: string,
   ) => Promise<void>;
-  loadSelectionsFromHash: (state: State) => void;
+  loadSelectionsFromHash: (state: State, hashString?: string | null) => void;
   getCanvasRenderer: () => unknown;
 };
 
@@ -89,7 +98,8 @@ function createDefaultStateDeps(catalog: CatalogReader): StateDeps {
     syncSelectionsToHash: (state) => syncSelectionsToHash(catalog, state),
     renderCharacter: (state, selections, bodyType) =>
       renderCharacter(catalog, state, selections, bodyType),
-    loadSelectionsFromHash: (state) => loadSelectionsFromHash(catalog, state),
+    loadSelectionsFromHash: (state, hashString) =>
+      loadSelectionsFromHash(catalog, state, hashString),
     getCanvasRenderer: () =>
       (window as unknown as { canvasRenderer?: unknown }).canvasRenderer,
   };
@@ -266,7 +276,11 @@ export function applyMatchBodyColor(
 
 export async function initState(state: State): Promise<void> {
   const deps = getStateDeps();
-  deps.loadSelectionsFromHash(state);
+  loadPersistentPreferences(state);
+  const currentHash = getHash().replace(/^#/, "");
+  const savedCharacterHash =
+    currentHash.length === 0 ? loadPersistentCharacterHash() : null;
+  deps.loadSelectionsFromHash(state, savedCharacterHash);
 
   if (Object.keys(state.selections).length === 0) {
     await deps.selectDefaults(state);

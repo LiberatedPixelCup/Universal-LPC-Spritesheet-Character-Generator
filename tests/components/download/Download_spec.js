@@ -251,6 +251,10 @@ describe("Download", function () {
     });
     assert.strictEqual(state.bodyType, "female");
     assert.strictEqual(state.selectedAnimation, "idle");
+    assert.strictEqual(
+      JSON.parse(localStorage.getItem("lpc-preferences")).selectedAnimation,
+      "idle",
+    );
   });
 
   it("factory reports clipboard failures and unavailable rendering", async function () {
