@@ -153,12 +153,12 @@ export function getLayersToLoad(
       if (!variantFileName && layerPath.endsWith("/")) {
         continue;
       }
-      imagePath = `spritesheets/${layerPath}${variantFileName}.png`;
+      imagePath = `spritesheets/${layerPath}${variantFileName}.svg`;
     } else {
       const defaultAnim = meta.animations.includes("walk")
         ? "walk"
         : meta.animations[0];
-      imagePath = `spritesheets/${layerPath}${defaultAnim}${variantFileName ? `/${variantFileName}` : ""}.png`;
+      imagePath = `spritesheets/${layerPath}${defaultAnim}${variantFileName ? `/${variantFileName}` : ""}.svg`;
     }
 
     layersToLoad.push({

@@ -219,7 +219,7 @@ describe("state/meta.ts", () => {
         },
       };
       expect(getLayersToLoad(catalog, meta, "male", {}, null)).to.deep.equal([
-        { zPos: 10, path: "spritesheets/armor/male/walk.png" },
+        { zPos: 10, path: "spritesheets/armor/male/walk.svg" },
       ]);
     });
 
@@ -234,7 +234,7 @@ describe("state/meta.ts", () => {
         },
       };
       expect(getLayersToLoad(catalog, meta, "male", {}, null)).to.deep.equal([
-        { zPos: 1, path: "spritesheets/x/idle.png" },
+        { zPos: 1, path: "spritesheets/x/idle.svg" },
       ]);
     });
 
@@ -253,7 +253,7 @@ describe("state/meta.ts", () => {
       ).to.deep.equal([
         {
           zPos: 10,
-          path: "spritesheets/armor/male/walk/light_brown.png",
+          path: "spritesheets/armor/male/walk/light_brown.svg",
         },
       ]);
     });
@@ -270,7 +270,7 @@ describe("state/meta.ts", () => {
         },
       };
       expect(getLayersToLoad(catalog, meta, "male", {}, "red")).to.deep.equal([
-        { zPos: 5, path: "spritesheets/custom/base/red.png" },
+        { zPos: 5, path: "spritesheets/custom/base/red.svg" },
       ]);
     });
 
@@ -300,7 +300,7 @@ describe("state/meta.ts", () => {
         "v",
       );
       expect(out).to.deep.equal([
-        { zPos: 0, path: "spritesheets/pre/resolved/walk/v.png" },
+        { zPos: 0, path: "spritesheets/pre/resolved/walk/v.svg" },
       ]);
     });
 

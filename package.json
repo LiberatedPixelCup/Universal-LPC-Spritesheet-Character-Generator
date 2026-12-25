@@ -12,6 +12,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "pywebview": "python pywebview_app.py",
     "prebuild": "rimraf \"dist/!(spritesheets)\"",
     "build": "vite build",
     "preview": "vite preview",

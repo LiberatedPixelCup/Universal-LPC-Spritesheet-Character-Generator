@@ -74,7 +74,7 @@ describe("utils/credits.ts", () => {
       );
 
       expect(result).to.have.lengthOf(1);
-      expect(result[0].fileName).to.equal("eyes/human/adult/walk.png");
+      expect(result[0].fileName).to.equal("eyes/human/adult/walk.svg");
       expect(result[0].authors).to.deep.equal(["Alex"]);
       expect(result[0].licenses).to.deep.equal(["CC-BY-SA"]);
       expect(result[0].urls).to.deep.equal(["https://example.org"]);
@@ -107,7 +107,7 @@ describe("utils/credits.ts", () => {
       );
 
       expect(result).to.have.lengthOf(1);
-      expect(result[0].fileName).to.equal("arms/bracers/walk/light_brown.png");
+      expect(result[0].fileName).to.equal("arms/bracers/walk/light_brown.svg");
     });
 
     it("uses state.selectedAnimation when building paths", () => {
@@ -136,7 +136,7 @@ describe("utils/credits.ts", () => {
         state.selectedAnimation,
       );
 
-      expect(result[0].fileName).to.equal("gear/run.png");
+      expect(result[0].fileName).to.equal("gear/run.svg");
     });
 
     it("uses the first listed animation when walk is not available", () => {
@@ -164,10 +164,10 @@ describe("utils/credits.ts", () => {
         "male",
       );
 
-      expect(result[0].fileName).to.equal("prop/idle.png");
+      expect(result[0].fileName).to.equal("prop/idle.svg");
     });
 
-    it("matches credit when used path equals credit.file exactly", () => {
+    it("matches legacy PNG credits to the converted SVG path", () => {
       seedCatalog(catalogWriter, {
         item1: {
           animations: ["walk"],
@@ -193,7 +193,7 @@ describe("utils/credits.ts", () => {
       );
 
       expect(result).to.have.lengthOf(1);
-      expect(result[0].fileName).to.equal("flat/walk.png");
+      expect(result[0].fileName).to.equal("flat/walk.svg");
     });
 
     it("does not emit duplicate entries for the same used path", () => {

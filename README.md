@@ -103,6 +103,8 @@ The UI is built with [Vite](https://vitejs.dev/). Use a dev server rather than o
 1. Run **`npm ci`** once. After a lockfile merge or rebase, use **`npm run lockfile:fix`**, not **`npm install`**.
 2. Start the app with **`npm run dev`** (default **http://localhost:5173**) or **`npm run serve:open`** to open it in your default browser.
 
+To open the app in its own [pywebview](https://pywebview.flowrl.com/) window instead of an external browser, install Python and the platform's WebView prerequisites. Create and activate a virtual environment (`python3 -m venv .venv`, then `source .venv/bin/activate` on Linux/macOS or `.venv\Scripts\Activate.ps1` in Windows PowerShell), install **`python -m pip install -r requirements.txt`**, then run **`npm run pywebview`**. The launcher starts Vite on `127.0.0.1:5173` and stops it when the pywebview window closes. On Linux, pywebview requires a supported GTK/WebKit2 or Qt WebEngine backend. Node.js and npm must also be available; if Node.js cannot start, the launcher reports that directly without changing system packages.
+
 For a **production-like** build locally, run **`npm run build`** then **`npm run preview`** (Vite’s default preview port is **4173**; the dev server uses **5173** by default). To use another port, pass Vite’s **`--port`** flag (for example `npm run dev -- --port 3000`).
 
 Other local servers (Python `http.server`, `npx serve`, nginx, and so on) can serve the built tree for experimentation, but **`npm run dev`** is what this repository is set up for day to day.

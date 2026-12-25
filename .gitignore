@@ -17,3 +17,5 @@ computed-style-diff-output/
 /.nyc_output/
 /.claude/skills/*
 !/.claude/skills/README.md
+.venv
+.old

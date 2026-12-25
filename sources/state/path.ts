@@ -154,7 +154,7 @@ export function getSpritePath(
   // `variant` is guaranteed non-null when `!recolors` here: if both inputs
   // were falsy the block above derived `variant` from the itemId.
   const fileName = !recolors ? `/${pathDeps.variantToFilename(variant!)}` : "";
-  return ok(`spritesheets/${basePath}${animName}${fileName}.png`);
+  return ok(`spritesheets/${basePath}${animName}${fileName}.svg`);
 }
 
 /** Replace `${typeName}` placeholders in a path using the current selections. */

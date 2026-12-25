@@ -301,7 +301,7 @@ describe("state/path.ts", () => {
           {},
           meta,
         )._unsafeUnwrap(),
-      ).to.equal("spritesheets/armor/male/walk/light_brown.png");
+      ).to.equal("spritesheets/armor/male/walk/light_brown.svg");
     });
 
     it("uses folderName from animations when present", () => {
@@ -330,7 +330,7 @@ describe("state/path.ts", () => {
           {},
           meta,
         )._unsafeUnwrap(),
-      ).to.equal("spritesheets/combat/combat_idle/v.png");
+      ).to.equal("spritesheets/combat/combat_idle/v.svg");
     });
 
     it("derives variant from the last segment of itemId when variant is omitted", () => {
@@ -357,7 +357,7 @@ describe("state/path.ts", () => {
           {},
           meta,
         )._unsafeUnwrap(),
-      ).to.equal("spritesheets/x/idle/red.png");
+      ).to.equal("spritesheets/x/idle/red.svg");
     });
 
     it("omits the variant filename segment when recolors is set", () => {
@@ -383,7 +383,7 @@ describe("state/path.ts", () => {
           {},
           meta,
         )._unsafeUnwrap(),
-      ).to.equal("spritesheets/y/walk.png");
+      ).to.equal("spritesheets/y/walk.svg");
     });
 
     it("runs replaceInPath when the layer path contains ${}", () => {
@@ -414,7 +414,7 @@ describe("state/path.ts", () => {
           templateSelections,
           meta,
         )._unsafeUnwrap(),
-      ).to.equal("spritesheets/prefix/humanoid/idle/v.png");
+      ).to.equal("spritesheets/prefix/humanoid/idle/v.svg");
     });
   });
 });

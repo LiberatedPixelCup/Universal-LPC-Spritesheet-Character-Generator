@@ -73,6 +73,10 @@ export function getSpritesheetsPlugin(command: "serve" | "build"): Plugin {
     ]) as Plugin;
   }
 
+  if (process.env.PYWEBVIEW_BUILD === "1") {
+    return { name: "skip-spritesheet-copy-for-pywebview" };
+  }
+
   if (process.platform === "win32") {
     return vitePluginCopySpritesheetsRobocopy();
   }

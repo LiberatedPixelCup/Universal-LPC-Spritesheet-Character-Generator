@@ -400,7 +400,7 @@ async function runRenderCharacter(
             // Custom animations use direct file path
             const spritePath = `spritesheets/${basePath}${variantToFilename(
               variant ?? "",
-            )}.png`;
+            )}.svg`;
 
             customAnimationItems.push({
               itemId,
@@ -847,7 +847,7 @@ export async function renderSingleItem(
 
         const spritePath = `spritesheets/${basePath}${variantToFilename(
           variant ?? "",
-        )}.png`;
+        )}.svg`;
 
         customSprites.push({ spritePath, zPos: animLayer.zPos, yPos });
       }

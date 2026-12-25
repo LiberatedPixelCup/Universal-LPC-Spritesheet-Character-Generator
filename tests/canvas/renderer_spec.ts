@@ -6,7 +6,7 @@
  *
  * Real sprite URLs (no global Image stub). Failed loads are fine for drawCall planning;
  * content smoke passes a truthy `recolors` arg so paths resolve to existing
- * `walk.png` sheets under `body/bodies/male/`.
+ * `walk.svg` sheets under `body/bodies/male/`.
  */
 import { expect } from "chai";
 import sinon, { type SinonSandbox } from "sinon";
@@ -744,7 +744,7 @@ describe("canvas/renderer.ts", () => {
 
     it("returns a standard sheet-sized canvas for a walk item", async () => {
       seedCatalog(catalogWriter, { walk_only: walkItemMeta() });
-      // Truthy recolors omit the variant segment so paths hit existing walk.png.
+      // Truthy recolors omit the variant segment so paths hit existing walk.svg.
       const result = await renderSingleItem(
         catalog,
         "walk_only",

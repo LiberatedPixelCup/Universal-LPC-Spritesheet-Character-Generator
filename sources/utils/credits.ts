@@ -50,10 +50,10 @@ export function getAllCredits(
         (meta.animations?.includes("walk") ? "walk" : meta.animations?.[0]);
 
       // Build full sprite path for this layer and animation
-      let fullPath = `${basePath}${animation}.png`;
+      let fullPath = `${basePath}${animation}.svg`;
       if (selection.variant) {
         const fileName = variantToFilename(selection.variant);
-        fullPath = `${basePath}${animation}/${fileName}.png`;
+        fullPath = `${basePath}${animation}/${fileName}.svg`;
       }
 
       usedPaths.add(fullPath);
@@ -64,13 +64,19 @@ export function getAllCredits(
       if (seenFiles.has(credit.file)) continue;
 
       const creditFile = credit.file;
+      const normalizedCreditFile = creditFile.endsWith(".png")
+        ? `${creditFile.slice(0, -4)}.svg`
+        : creditFile;
       let isUsed = false;
       let lastUsedPath: string | null = null;
 
       for (const usedPath of usedPaths) {
         // Match if used path equals or starts with the credit file path
         // e.g., usedPath="eyes/human/adult/neutral" matches credit.file="eyes/human" or "eyes/human/adult"
-        if (usedPath === creditFile || usedPath.startsWith(creditFile + "/")) {
+        if (
+          usedPath === normalizedCreditFile ||
+          usedPath.startsWith(normalizedCreditFile + "/")
+        ) {
           isUsed = true;
           lastUsedPath = usedPath;
           break;

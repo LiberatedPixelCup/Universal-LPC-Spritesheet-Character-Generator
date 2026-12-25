@@ -12,14 +12,14 @@ describe("canvas/load-image.ts", function () {
 
   describe("loadImage", () => {
     it("should load an image successfully", async () => {
-      const src = "/spritesheets/arms/bracers/thin/hurt.png";
+      const src = "/spritesheets/arms/bracers/thin/hurt.svg";
       const img = await loadImage(src);
       expect(img).to.be.instanceOf(Image);
       expect(img.src).to.include(src);
     });
 
     it("should cache loaded images", async () => {
-      const src = "/spritesheets/arms/bracers/thin/hurt.png";
+      const src = "/spritesheets/arms/bracers/thin/hurt.svg";
       const img1 = await loadImage(src);
       const img2 = await loadImage(src);
       expect(img1).to.equal(img2);
@@ -27,7 +27,7 @@ describe("canvas/load-image.ts", function () {
 
     it("increments imageLoads on first fetch and imageCacheHits on cache hit", async () => {
       resetImageLoadCache();
-      const src = "/spritesheets/arms/bracers/thin/hurt.png";
+      const src = "/spritesheets/arms/bracers/thin/hurt.svg";
       await loadImage(src);
       expect(getImageLoadStats()).to.deep.equal({ cacheHits: 0, loads: 1 });
       await loadImage(src);
@@ -35,9 +35,9 @@ describe("canvas/load-image.ts", function () {
     });
 
     it("should share one in-flight request when the same src is requested concurrently", async () => {
-      // Not thin/hurt.png — earlier tests already cache that URL.
+      // Not thin/hurt.svg — earlier tests already cache that URL.
       resetImageLoadCache();
-      const src = "/spritesheets/arms/bracers/thin/walk.png";
+      const src = "/spritesheets/arms/bracers/thin/walk.svg";
       const [a, b] = await Promise.all([loadImage(src), loadImage(src)]);
       expect(a).to.equal(b);
       expect(getImageLoadStats().loads).to.equal(1);
@@ -58,7 +58,7 @@ describe("canvas/load-image.ts", function () {
         },
       };
       try {
-        await loadImage("/spritesheets/arms/bracers/thin/hurt.png");
+        await loadImage("/spritesheets/arms/bracers/thin/hurt.svg");
         expect(marks.length).to.be.greaterThan(0);
         expect(measures.length).to.be.greaterThan(0);
       } finally {
@@ -81,8 +81,8 @@ describe("canvas/load-image.ts", function () {
   describe("loadImagesInParallel", () => {
     it("should load multiple images successfully", async () => {
       const items = [
-        { spritePath: "/spritesheets/arms/bracers/thin/hurt.png" },
-        { spritePath: "/spritesheets/arms/bracers/thin/walk.png" },
+        { spritePath: "/spritesheets/arms/bracers/thin/hurt.svg" },
+        { spritePath: "/spritesheets/arms/bracers/thin/walk.svg" },
       ];
       const results = await loadImagesInParallel(items);
       expect(results.length).to.equal(2);
@@ -98,8 +98,8 @@ describe("canvas/load-image.ts", function () {
 
     it("should handle image load failures gracefully", async () => {
       const items = [
-        { spritePath: "/spritesheets/arms/bracers/thin/hurt.png" },
-        { spritePath: "/spritesheets/arms/bracers/thin/invalid.png" },
+        { spritePath: "/spritesheets/arms/bracers/thin/hurt.svg" },
+        { spritePath: "/spritesheets/arms/bracers/thin/invalid.svg" },
       ];
       const results = await loadImagesInParallel(items);
       expect(results.length).to.equal(2);
@@ -119,8 +119,8 @@ describe("canvas/load-image.ts", function () {
 
     it("should use a custom path extractor function", async () => {
       const items = [
-        { customPath: "/spritesheets/arms/bracers/thin/hurt.png" },
-        { customPath: "/spritesheets/arms/bracers/thin/walk.png" },
+        { customPath: "/spritesheets/arms/bracers/thin/hurt.svg" },
+        { customPath: "/spritesheets/arms/bracers/thin/walk.svg" },
       ];
       const getPath = (item: { customPath: string }) => item.customPath;
       const results = await loadImagesInParallel(items, getPath);
