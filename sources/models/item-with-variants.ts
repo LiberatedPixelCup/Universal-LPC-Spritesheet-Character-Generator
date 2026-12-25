@@ -3,6 +3,7 @@ import { COMPACT_FRAME_SIZE, FRAME_SIZE } from "../state/constants.ts";
 import { getLayersToLoad, type LayerToLoad } from "../state/meta.ts";
 import { getSelectionGroup, selectItem, type State } from "../state/state.ts";
 import { capitalize } from "../utils/helpers.ts";
+import { loadImage } from "../canvas/load-image.ts";
 
 export type VariantItemModel = {
   readonly key: string;
@@ -29,14 +30,9 @@ export type ItemWithVariantsModel = {
 };
 
 function loadLayer(layer: LayerToLoad) {
-  return new Promise<{ img: HTMLImageElement | null; layer: LayerToLoad }>(
-    (resolve) => {
-      const img = new Image();
-      img.onload = () => resolve({ img, layer });
-      img.onerror = () => resolve({ img: null, layer });
-      img.src = layer.path;
-    },
-  );
+  return loadImage(layer.path)
+    .then((img) => ({ img, layer }))
+    .catch(() => ({ img: null, layer }));
 }
 
 export const itemWithVariantsModelFactory = {

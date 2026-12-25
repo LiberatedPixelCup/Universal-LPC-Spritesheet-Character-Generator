@@ -162,6 +162,25 @@ paths to be checked after a rendering change: the two implementations can
 silently disagree on output, and only one of them runs on any given machine.
 Verifying it needs a real browser.
 
+### Color-only SVG variants
+
+`spritesheets/` may contain families of SVGs whose geometry is identical and
+only their SVG color declarations differ. `svg_analyser_result.json` records
+the candidate equivalence groups. The generated JSON maps in
+[`sources/canvas/svg-color-variants/`](sources/canvas/svg-color-variants/)
+retain each alias path, its shared source SVG, and exact color-location
+substitutions. `loadImage()` applies these before decoding an image; previews,
+the character renderer, and recolor previews all use that loader. The SVGs
+that provide the shared geometry remain ordinary files in `spritesheets/`.
+
+To regenerate the maps from a fresh analyzer result, run
+`npm run spritesheets:compact-color-variants -- --write-maps` to write maps
+without deleting files, verify the result, then add `--apply` to remove only
+the aliases in the report. The command checks the report counts and every
+source/alias path before writing or deleting. The URL hash and catalog metadata
+continue to name their existing assets; the path-to-color reconstruction is an
+implementation detail of image loading.
+
 ## Module roles
 
 ### `sources/state/`

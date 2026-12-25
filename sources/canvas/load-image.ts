@@ -1,4 +1,5 @@
 import { debugWarn } from "../utils/debug.ts";
+import { resolveSvgColorVariant } from "./svg-color-variants.ts";
 
 let loadedImages: Record<string, HTMLImageElement> = {};
 /** In-flight loads: same `src` shares one `Image` and one profiler span. */
@@ -50,6 +51,30 @@ export function resetImageLoadCache(): void {
   loadImageForTests = null;
 }
 
+async function createLoadedImage(src: string): Promise<HTMLImageElement> {
+  const resolvedVariant = await resolveSvgColorVariant(src);
+  const img = new Image();
+  let objectUrl: string | null = null;
+  const imageSrc = resolvedVariant?.kind === "url" ? resolvedVariant.src : src;
+  if (resolvedVariant?.kind === "svg") {
+    objectUrl = URL.createObjectURL(
+      new Blob([resolvedVariant.contents], { type: "image/svg+xml" }),
+    );
+  }
+
+  return new Promise<HTMLImageElement>((resolve, reject) => {
+    img.onload = () => {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      resolve(img);
+    };
+    img.onerror = () => {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      reject(new Error(`Failed to load ${src}`));
+    };
+    img.src = objectUrl ?? imageSrc;
+  });
+}
+
 /** Load an image. Rejects with `Error("Failed to load <src>")` on error. */
 export function loadImage(src: string): Promise<HTMLImageElement> {
   if (loadImageForTests) {
@@ -83,11 +108,9 @@ export function loadImage(src: string): Promise<HTMLImageElement> {
     profiler.mark(`image-load:${src}:start`);
   }
 
-  const img = new Image();
-  img.onload = () => {
+  const onLoaded = (img: HTMLImageElement) => {
     loadedImages[src] = img;
     inFlight.delete(src);
-
     if (profiler) {
       profiler.mark(`image-load:${src}:end`);
       profiler.measure(
@@ -96,15 +119,14 @@ export function loadImage(src: string): Promise<HTMLImageElement> {
         `image-load:${src}:end`,
       );
     }
-
     resolve(img);
   };
-  img.onerror = () => {
+  const onFailed = (error: unknown) => {
     inFlight.delete(src);
     console.error(`Failed to load image: ${src}`);
-    reject(new Error(`Failed to load ${src}`));
+    reject(error instanceof Error ? error : new Error(`Failed to load ${src}`));
   };
-  img.src = src;
+  void createLoadedImage(src).then(onLoaded, onFailed);
 
   return p;
 }

@@ -21,6 +21,7 @@ import { getLayersToLoad } from "../state/meta.ts";
 import { getPalettesFromMeta, getTargetPalette } from "../state/palettes.ts";
 import type { PaletteForItem } from "../state/palettes.ts";
 import { COMPACT_FRAME_SIZE, FRAME_SIZE } from "../state/constants.ts";
+import { loadImage } from "./load-image.ts";
 
 // Configuration flags
 const config = {
@@ -732,18 +733,12 @@ export async function drawRecolorPreview(
   // Load and draw all layers
   const loadedLayers = await Promise.all(
     layersToLoad.map((layer) => {
-      return new Promise<{
-        img: HTMLImageElement | null;
-        layer: { path: string };
-      }>((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve({ img, layer });
-        img.onerror = () => {
+      return loadImage(layer.path)
+        .then((img) => ({ img, layer }))
+        .catch(() => {
           debugWarn(`Failed to load image for layer ${layer.path}`);
-          resolve({ img: null, layer });
-        };
-        img.src = layer.path;
-      });
+          return { img: null, layer };
+        });
     }),
   );
   if (isStale()) {
