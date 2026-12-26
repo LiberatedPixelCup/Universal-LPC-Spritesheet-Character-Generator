@@ -50,6 +50,7 @@ import "./components/selections/CurrentSelections_spec.js";
 import "./install-item-metadata_spec.ts";
 import "./state/catalog_spec.ts";
 import "./state/catalog-getters_spec.js";
+import "./state/palettes-custom-color_spec.ts";
 import "./state/filters_spec.js";
 import "./state/hash_spec.js";
 import "./state/json_spec.js";

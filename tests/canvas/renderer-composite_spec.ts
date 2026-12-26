@@ -115,6 +115,8 @@ function spriteForSrc(src: string): HTMLCanvasElement | "reject" {
   if (src.includes("/wheel/")) return alphaCanvas(0, 255, 255, 255);
   if (src.includes("/sit-body/")) return sitExtractSheet();
   if (src.includes("/axe/")) return toolAxeSheet();
+  if (src.includes("/rod/")) return customToolSheet(128, 13, "cyan");
+  if (src.includes("/whip/")) return customToolSheet(192, 8, "blue");
   return "reject";
 }
 
@@ -139,6 +141,21 @@ function toolAxeSheet(): HTMLCanvasElement {
   if (!ctx) throw new Error("2d context");
   ctx.fillStyle = "rgb(255,128,0)";
   ctx.fillRect(FRAME_SIZE * 5, 0, FRAME_SIZE, FRAME_SIZE);
+  return c;
+}
+
+function customToolSheet(
+  frameSize: number,
+  frameCount: number,
+  color: string,
+): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = frameSize * frameCount;
+  c.height = frameSize * 4;
+  const ctx = c.getContext("2d");
+  if (!ctx) throw new Error("2d context");
+  ctx.fillStyle = color;
+  ctx.fillRect(8, 8, 1, 1);
   return c;
 }
 
@@ -607,5 +624,71 @@ describe("canvas/renderer.ts dest pixels", function () {
     );
     const centered = (128 - FRAME_SIZE) / 2;
     assertPixel(centered, SHEET_HEIGHT + centered, ORANGE);
+  });
+
+  it("renders fishing rod sprites in their custom animation band", async () => {
+    seedCatalog(catalogWriter, {
+      rod_item: {
+        name: "Fishing rod",
+        type_name: "misc",
+        required: ["male"],
+        animations: ["tool_rod"],
+        recolors: [],
+        layers: {
+          layer_1: {
+            zPos: 9,
+            custom_animation: "tool_rod",
+            male: "test/rod/bg",
+          },
+          layer_2: {
+            zPos: 150,
+            custom_animation: "tool_rod",
+            male: "test/rod/fg",
+          },
+        },
+      },
+    });
+    await renderCharacter(
+      catalog,
+      state,
+      { slot: { itemId: "rod_item", variant: null, name: "Fishing rod" } },
+      "male",
+    );
+
+    expect(rendererCanvas?.width).to.equal(1664);
+    assertPixel(8, SHEET_HEIGHT + 8, CYAN);
+  });
+
+  it("renders whip sprites in their custom animation band", async () => {
+    seedCatalog(catalogWriter, {
+      whip_item: {
+        name: "Whip",
+        type_name: "misc",
+        required: ["male"],
+        animations: ["tool_whip"],
+        recolors: [],
+        layers: {
+          layer_1: {
+            zPos: 9,
+            custom_animation: "tool_whip",
+            male: "test/whip/bg",
+          },
+          layer_2: {
+            zPos: 150,
+            custom_animation: "tool_whip",
+            male: "test/whip/fg",
+          },
+        },
+      },
+    });
+    await renderCharacter(
+      catalog,
+      state,
+      { slot: { itemId: "whip_item", variant: null, name: "Whip" } },
+      "male",
+    );
+
+    expect(rendererCanvas?.width).to.equal(1536);
+    assertPixel(8, SHEET_HEIGHT + 8, BLUE);
   });
 });

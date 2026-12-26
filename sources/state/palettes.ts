@@ -29,6 +29,8 @@ export type RecolorFixError =
   | { kind: "no-matching-variant"; recolor: string };
 
 export const CUSTOM_COLOR_PREFIX = "custom-";
+// Avoid clipping vivid highlights to white, which would erase their hue.
+const MAX_CUSTOM_PALETTE_LIGHTNESS = 0.95;
 
 export function isCustomColorKey(value: string): boolean {
   return /^custom-[\da-f]{6}$/i.test(value);
@@ -93,10 +95,33 @@ export function createCustomPalette(
   customColor: string,
 ): string[] {
   const target = hexToHsl(customColor);
-  if (!target) return [];
-  return baseColors.map((baseColor) => {
-    const source = hexToHsl(baseColor);
-    return source ? hslToHex(target[0], target[1], source[2]) : baseColor;
+  const anchorIndex = Math.floor((baseColors.length - 1) / 2);
+  const parsedBaseColors = baseColors.map(hexToHsl);
+  const anchor = parsedBaseColors[anchorIndex];
+  if (!target || !anchor) return [];
+
+  if (target[2] === 0) return baseColors.map(() => "#000000");
+
+  const lightnesses = parsedBaseColors.map((color) => color?.[2] ?? anchor[2]);
+  const darkest = Math.min(...lightnesses);
+  const brightest = Math.max(...lightnesses);
+  const desiredScale = anchor[2] === 0 ? 1 : target[2] / anchor[2];
+
+  return parsedBaseColors.map((source, index) => {
+    if (!source) return baseColors[index];
+    const difference = source[2] - anchor[2];
+    let scale = desiredScale;
+    if (difference < 0 && darkest < anchor[2]) {
+      scale = Math.min(scale, target[2] / (anchor[2] - darkest));
+    } else if (difference > 0 && brightest > anchor[2]) {
+      scale = Math.min(
+        scale,
+        (MAX_CUSTOM_PALETTE_LIGHTNESS - target[2]) / (brightest - anchor[2]),
+      );
+    }
+    const lightness = target[2] + difference * Math.max(0, scale);
+    const clampedLightness = Math.max(0, Math.min(1, lightness));
+    return hslToHex(target[0], target[1], clampedLightness);
   });
 }
 

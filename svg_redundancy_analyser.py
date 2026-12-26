@@ -261,7 +261,7 @@ def main():
     else:
         spritesheets_dir = script_dir / "spritesheets"
 
-    output_file = script_dir / "svg_analyser_result.json"
+    output_file = script_dir / "svg_redundancy_result.json"
 
     if not spritesheets_dir.is_dir():
         print(f"Erro: pasta não encontrada: {spritesheets_dir}")
@@ -382,15 +382,15 @@ def main():
 
     elapsed = time.time() - start_time
 
-    print("\n\nAnálise concluída!")
-    print(f"Arquivos analisados: {result['analyzed_files']:,}")
-    print(f"Grupos equivalentes: {len(equivalent_groups):,}")
-    print(f"Arquivos em grupos equivalentes: {duplicated_files:,}")
-    print(f"Arquivos com mudanças de cor: {changed_color_files:,}")
-    print(f"Redução potencial: {result['potential_reduction']:,}")
-    print(f"Arquivos com erro: {len(errors):,}")
-    print(f"Tempo total: {elapsed:.1f}s")
-    print(f"Resultado: {output_file}")
+    print("\n\nAnalysis completed!")
+    print(f"Files analyzed: {result['analyzed_files']:,}")
+    print(f"Equivalent groups: {len(equivalent_groups):,}")
+    print(f"Files in equivalent groups: {duplicated_files:,}")
+    print(f"Files with color changes: {changed_color_files:,}")
+    print(f"Potential reduction: {result['potential_reduction']:,}")
+    print(f"Files with errors: {len(errors):,}")
+    print(f"Total time: {elapsed:.1f}s")
+    print(f"Output: {output_file}")
 
 
 if __name__ == "__main__":

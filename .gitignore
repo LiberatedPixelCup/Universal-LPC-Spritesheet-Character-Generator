@@ -20,3 +20,5 @@ computed-style-diff-output/
 .venv
 .old
 build
+
+svg_redundancy_result.json
