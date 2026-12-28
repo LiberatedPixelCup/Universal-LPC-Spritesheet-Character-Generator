@@ -5,7 +5,7 @@
     "zPos": 50,
     "male": "torso/chainmail/male/",
     "female": "torso/chainmail/female/",
-    "teen": "torso/chainmail/female/"
+    "teen": "torso/chainmail/teen/"
   },
   "animations": [
     "spellcast",
@@ -38,6 +38,24 @@
       ],
       "urls": [
         "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites"
+      ]
+    },
+    {
+      "file": "torso/chainmail/teen",
+      "notes": "minor edits by bluecarrot16, reduced colors by Napsio, Teen version by JaidynReiman",
+      "authors": [
+        "Johannes Sjölund (wulax)",
+        "Napsio (Vitruvian Studio)",
+        "JaidynReiman"
+      ],
+      "licenses": [
+        "OGA-BY 3.0",
+        "CC-BY-SA 3.0",
+        "GPL 3.0"
+      ],
+      "urls": [
+        "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+        "https://opengameart.org/content/lpc-expanded-armor"
       ]
     }
   ],
