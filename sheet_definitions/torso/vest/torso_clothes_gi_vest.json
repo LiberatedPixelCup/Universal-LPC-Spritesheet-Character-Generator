@@ -1,0 +1,45 @@
+{
+  "name": "Gi Vest",
+  "layer_1": {
+    "zPos": 45,
+    "male": "torso/clothes/gi_vest/male/",
+    "female": "torso/clothes/gi_vest/female/",
+    "teen": "torso/clothes/gi_vest/teen/"
+  },
+  "animations": [
+    "spellcast",
+    "walk",
+    "hurt",
+    "idle",
+    "sit",
+    "emote",
+    "run"
+  ],
+  "credits": [
+    {
+      "file": "torso/clothes/gi_vest",
+      "notes": "Asset by JaidynReiman, commissioned by Nate Markham.",
+      "authors": [
+        "JaidynReiman",
+        "Nate Markham",
+        "Stephen Challener (Redshrike)",
+        "Johannes Sjölund (wulax)",
+        "ElizaWy"
+      ],
+      "licenses": [
+        "CC0"
+      ],
+      "urls": [
+        "https://opengameart.org/content/commission-lpc-gi-vest"
+      ]
+    }
+  ],
+  "recolors": {
+    "material": "cloth",
+    "palettes": [
+      "ulpc",
+      "all.lpcr"
+    ]
+  },
+  "type_name": "vest"
+}

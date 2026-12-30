@@ -1,0 +1,45 @@
+{
+  "name": "Loose Pants",
+  "layer_1": {
+    "zPos": 20,
+    "male": "legs/loose_pants/male/",
+    "female": "legs/loose_pants/thin/",
+    "teen": "legs/loose_pants/thin/"
+  },
+  "animations": [
+    "spellcast",
+    "walk",
+    "hurt",
+    "idle",
+    "sit",
+    "emote",
+    "run"
+  ],
+  "credits": [
+    {
+      "file": "legs/loose_pants",
+      "notes": "Asset by JaidynReiman, commissioned by Nate Markham.",
+      "authors": [
+        "JaidynReiman",
+        "Nate Markham",
+        "Stephen Challener (Redshrike)",
+        "Johannes Sjölund (wulax)",
+        "ElizaWy"
+      ],
+      "licenses": [
+        "CC0"
+      ],
+      "urls": [
+        "https://opengameart.org/content/commission-lpc-gi-vest"
+      ]
+    }
+  ],
+  "recolors": {
+    "material": "cloth",
+    "palettes": [
+      "ulpc",
+      "all.lpcr"
+    ]
+  },
+  "type_name": "legs"
+}
