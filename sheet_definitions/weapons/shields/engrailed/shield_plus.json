@@ -8,7 +8,7 @@
     "pregnant": "shield/plus/bg/"
   },
   "layer_2": {
-    "zPos": 110,
+    "zPos": 136,
     "male": "shield/plus/fg/male/",
     "muscular": "shield/plus/fg/male/",
     "female": "shield/plus/fg/female/",

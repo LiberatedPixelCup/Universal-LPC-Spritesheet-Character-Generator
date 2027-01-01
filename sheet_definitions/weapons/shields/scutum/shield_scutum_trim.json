@@ -8,7 +8,7 @@
     "pregnant": "shield/scutum_trim/bg/"
   },
   "layer_2": {
-    "zPos": 115,
+    "zPos": 137,
     "male": "shield/scutum_trim/fg/male/",
     "muscular": "shield/scutum_trim/fg/male/",
     "female": "shield/scutum_trim/fg/female/",

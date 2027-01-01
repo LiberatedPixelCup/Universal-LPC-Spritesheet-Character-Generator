@@ -10,7 +10,7 @@
     "pregnant": "shield/spartan/bg/"
   },
   "layer_2": {
-    "zPos": 110,
+    "zPos": 136,
     "male": "shield/spartan/fg/",
     "muscular": "shield/spartan/fg/",
     "teen": "shield/spartan/fg/",

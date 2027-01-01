@@ -8,7 +8,7 @@
     "pregnant": "shield/crusader/bg/"
   },
   "layer_2": {
-    "zPos": 110,
+    "zPos": 136,
     "male": "shield/crusader/fg/male/",
     "muscular": "shield/crusader/fg/male/",
     "female": "shield/crusader/fg/female/",

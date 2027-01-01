@@ -2,7 +2,7 @@
   "name": "Kite",
   "priority": 20,
   "layer_1": {
-    "zPos": 110,
+    "zPos": 136,
     "male": "shield/kite/male/",
     "muscular": "shield/kite/male/",
     "female": "shield/kite/female/",

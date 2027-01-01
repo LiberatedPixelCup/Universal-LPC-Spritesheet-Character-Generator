@@ -4,7 +4,7 @@ arms_bracers,layer_1,70,arms/bracers/male/ arms/bracers/thin/ arms/bracers/male/
 arms_gloves,layer_1,70,arms/hands/gloves/male/ arms/hands/gloves/thin/ arms/hands/gloves/male/ arms/hands/gloves/thin/
 arms_hands_ring_stud,layer_1,75,arms/hands/ring/stud/male/ arms/hands/ring/stud/thin/ arms/hands/ring/stud/male/ arms/hands/ring/stud/thin/
 backpack,layer_1,110,backpack/backpack/male/ backpack/backpack/female/ backpack/backpack/male/ backpack/backpack/female/
-backpack_basket,layer_1,130,backpack/basket/fg/ backpack/basket/fg/ backpack/basket/fg/ backpack/basket/fg/
+backpack_basket,layer_1,138,backpack/basket/fg/ backpack/basket/fg/ backpack/basket/fg/ backpack/basket/fg/
 backpack_basket,layer_2,5,backpack/basket/bg/ backpack/basket/bg/ backpack/basket/bg/ backpack/basket/bg/
 backpack_contents_ore,layer_1,140,backpack/basket_contents/ore/fg/ backpack/basket_contents/ore/fg/ backpack/basket_contents/ore/fg/ backpack/basket_contents/ore/fg/
 backpack_contents_ore,layer_2,5,backpack/basket_contents/ore/bg/ backpack/basket_contents/ore/bg/ backpack/basket_contents/ore/bg/ backpack/basket_contents/ore/bg/
@@ -513,7 +513,7 @@ prosthesis_peg_leg,layer_2,100,body/prosthesis/peg_leg/male/
 quiver,layer_1,8,quiver/ quiver/ quiver/ quiver/
 shadow,layer_1,0,shadow/adult/ shadow/adult/ shadow/adult/ shadow/adult/ shadow/child/
 shield_crusader,layer_1,2,shield/crusader/bg/ shield/crusader/bg/ shield/crusader/bg/ shield/crusader/bg/
-shield_crusader,layer_2,110,shield/crusader/fg/male/ shield/crusader/fg/female/ shield/crusader/fg/male/ shield/crusader/fg/female/
+shield_crusader,layer_2,136,shield/crusader/fg/male/ shield/crusader/fg/female/ shield/crusader/fg/male/ shield/crusader/fg/female/
 shield_heater_paint,layer_1,3,shield/heater/original/paint/bg/ shield/heater/original/paint/bg/ shield/heater/original/paint/bg/ shield/heater/original/paint/bg/
 shield_heater_paint,layer_2,111,shield/heater/original/paint/fg/ shield/heater/original/paint/fg/ shield/heater/original/paint/fg/ shield/heater/original/paint/fg/
 shield_heater_pattern_barry,layer_1,4,shield/heater/original/pattern/barry/bg/ shield/heater/original/pattern/barry/bg/ shield/heater/original/pattern/barry/bg/ shield/heater/original/pattern/barry/bg/
@@ -622,20 +622,20 @@ shield_heater_trim,layer_1,115,shield/heater/original/trim/fg/ shield/heater/ori
 shield_heater_trim,layer_2,6,shield/heater/original/trim/bg/ shield/heater/original/trim/bg/ shield/heater/original/trim/bg/ shield/heater/original/trim/bg/
 shield_heater_wood,layer_1,2,shield/heater/original/wood/bg/ shield/heater/original/wood/bg/ shield/heater/original/wood/bg/ shield/heater/original/wood/bg/
 shield_heater_wood,layer_2,110,shield/heater/original/wood/fg/ shield/heater/original/wood/fg/ shield/heater/original/wood/fg/ shield/heater/original/wood/fg/
-shield_kite,layer_1,110,shield/kite/male/ shield/kite/female/ shield/kite/male/ shield/kite/female/
+shield_kite,layer_1,136,shield/kite/male/ shield/kite/female/ shield/kite/male/ shield/kite/female/
 shield_plus,layer_1,2,shield/plus/bg/ shield/plus/bg/ shield/plus/bg/ shield/plus/bg/
-shield_plus,layer_2,110,shield/plus/fg/male/ shield/plus/fg/female/ shield/plus/fg/male/ shield/plus/fg/female/
-shield_round,layer_1,110,shield/round/ shield/round/ shield/round/ shield/round/
+shield_plus,layer_2,136,shield/plus/fg/male/ shield/plus/fg/female/ shield/plus/fg/male/ shield/plus/fg/female/
+shield_round,layer_1,136,shield/round/ shield/round/ shield/round/ shield/round/
 shield_scutum,layer_1,2,shield/scutum/paint/bg/ shield/scutum/paint/bg/ shield/scutum/paint/bg/ shield/scutum/paint/bg/
-shield_scutum,layer_2,110,shield/scutum/paint/fg/male/ shield/scutum/paint/fg/female/ shield/scutum/paint/fg/male/ shield/scutum/paint/fg/female/
+shield_scutum,layer_2,136,shield/scutum/paint/fg/male/ shield/scutum/paint/fg/female/ shield/scutum/paint/fg/male/ shield/scutum/paint/fg/female/
 shield_scutum_trim,layer_1,3,shield/scutum_trim/bg/ shield/scutum_trim/bg/ shield/scutum_trim/bg/ shield/scutum_trim/bg/
-shield_scutum_trim,layer_2,115,shield/scutum_trim/fg/male/ shield/scutum_trim/fg/female/ shield/scutum_trim/fg/male/ shield/scutum_trim/fg/female/
+shield_scutum_trim,layer_2,137,shield/scutum_trim/fg/male/ shield/scutum_trim/fg/female/ shield/scutum_trim/fg/male/ shield/scutum_trim/fg/female/
 shield_spartan,layer_1,2,shield/spartan/bg/ shield/spartan/bg/ shield/spartan/bg/ shield/spartan/bg/
-shield_spartan,layer_2,110,shield/spartan/fg/ shield/spartan/fg/ shield/spartan/fg/ shield/spartan/fg/
+shield_spartan,layer_2,136,shield/spartan/fg/ shield/spartan/fg/ shield/spartan/fg/ shield/spartan/fg/
 shield_two_engrailed,layer_1,2,shield/two_engrailed/paint/bg/ shield/two_engrailed/paint/bg/ shield/two_engrailed/paint/bg/ shield/two_engrailed/paint/bg/
-shield_two_engrailed,layer_2,110,shield/two_engrailed/paint/fg/male/ shield/two_engrailed/paint/fg/female/ shield/two_engrailed/paint/fg/male/ shield/two_engrailed/paint/fg/female/
+shield_two_engrailed,layer_2,136,shield/two_engrailed/paint/fg/male/ shield/two_engrailed/paint/fg/female/ shield/two_engrailed/paint/fg/male/ shield/two_engrailed/paint/fg/female/
 shield_two_engrailed_trim,layer_1,3,shield/two_engrailed/trim/bg/ shield/two_engrailed/trim/bg/ shield/two_engrailed/trim/bg/ shield/two_engrailed/trim/bg/
-shield_two_engrailed_trim,layer_2,115,shield/two_engrailed/trim/fg/male/ shield/two_engrailed/trim/fg/female/ shield/two_engrailed/trim/fg/male/ shield/two_engrailed/trim/fg/female/
+shield_two_engrailed_trim,layer_2,137,shield/two_engrailed/trim/fg/male/ shield/two_engrailed/trim/fg/female/ shield/two_engrailed/trim/fg/male/ shield/two_engrailed/trim/fg/female/
 shoulders_epaulets,layer_1,60,shoulders/epaulets/male/ shoulders/epaulets/thin/ shoulders/epaulets/male/ shoulders/epaulets/thin/
 shoulders_legion,layer_1,60,shoulders/legion/male/ shoulders/legion/female/ shoulders/legion/male/ shoulders/legion/female/
 shoulders_mantal,layer_1,75,shoulders/mantal/male/ shoulders/mantal/thin/ shoulders/mantal/male/ shoulders/mantal/thin/

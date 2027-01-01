@@ -2,7 +2,7 @@
   "name": "Round Shield",
   "priority": 10,
   "layer_1": {
-    "zPos": 110,
+    "zPos": 136,
     "male": "shield/round/",
     "muscular": "shield/round/",
     "female": "shield/round/",
